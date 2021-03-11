@@ -97,4 +97,6 @@ You can find more interesting videos and info on our YouTube https://www.youtube
 
 Short video about AMLS 
 
+[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-11%20(6).png)](https://www.youtube.com/watch?v=6qjS-iq6a3k&ab_channel=AMLSMosPolytech)
+
 -------
