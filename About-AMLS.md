@@ -54,6 +54,9 @@ And for sure it helped to push forward the development of Landing and Stabilizin
 -------
 
 ### GPS holding
+In AMLS it's important to maintain drone position while stand by or delivery. To accomplish GPS holding we studied the calculations and dependencie needed.
+
+![Screenshot](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/GPS%20H%20PID.png"Screenshot")
 
 -------
 
