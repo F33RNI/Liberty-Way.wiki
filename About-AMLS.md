@@ -10,7 +10,9 @@ In this Article we will describe AMLS project, namely, AMLS Optical stabilizatio
 AMLS or Autonomous Multirotor Landing System is COEX initiative on creating a system of drone and landing platform implemented on a car with automized landing while in move.
 So why we decided to take this task. A year before we assigned on this project we had a self made drone developed by Pavel Neshumov and as we were interested in developing a new system with lack of solutions and actually working systems we started our project.
 
-![Screenshot](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/drone.png "Screenshot")
+![Screenshot](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/front.png "Screenshot")
+
+![Screenshot](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/top.png "Screenshot")
                                                
 Picture of Liberty_X
 
