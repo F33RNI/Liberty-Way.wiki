@@ -99,10 +99,21 @@ The AMLS roof mechanism is a scissor mechanism covered with a tarpaulin, which a
 -------
 
 ### How the system operates
+
 1) When drone is far from the platform and there is no visual contact with it. While this state is true drone stands by for new commands and uses GPS holding to maintain its position until new instructions. GPS Holding also will be used as back up plan if there is no connection between the drone and the platform.
+
 2) When the drone gets a transmission to move towards the platform it will start moving using GPS following that means that while there is no visual contact drone will get transmission with platform current coordinates on high freqency to adjast and predict the new posible coordinates of the platform and will move towards it by the shortest way posible.
-3) When drone is close enough to get a visual contact with platform camera the GPS following will be switched by Optical stabilization and the platform main computer will calculate needed values of drone's PID to adjast its position while it lands 
+
+3) When drone is close enough to get a visual contact with platform camera the GPS following will be switched by Optical stabilization and the platform main computer will calculate needed values of drone's PID to adjast its position and hold it within the camera field of view while it lands.
+
+4) When the drone is about to land the Grabbing system will initiate the grips and hold the drone before and after it's motors are off.
+
+5) After successful landing the Weather protection system will initiate the scissors mechanisms to close the drone from external influence.
+
+[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-13.png)](https://www.youtube.com/watch?v=3hBOLaJhk0U&ab_channel=AMLSMosPolytech)
+
 -------
+
 ### Extra Materials
 
 You can find more interesting videos and info on our YouTube https://www.youtube.com/channel/UCqN12Jzy-1eJLkcA32R0jdg/featured subscribe! 
