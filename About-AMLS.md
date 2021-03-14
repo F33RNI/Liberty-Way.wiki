@@ -110,8 +110,6 @@ The AMLS roof mechanism is a scissor mechanism covered with a tarpaulin, which a
 
 5) After successful landing the Weather protection system will initiate the scissors mechanisms to close the drone from external influence.
 
-[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-13.png)](https://www.youtube.com/watch?v=3hBOLaJhk0U&ab_channel=AMLSMosPolytech)
-
 -------
 
 ### Extra Materials
