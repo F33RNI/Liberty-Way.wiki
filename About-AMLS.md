@@ -123,7 +123,6 @@ Short video about AMLS
 
 -------
 
-
 ## 0. How it works
 The AMLS system consists of two parts:
 
@@ -150,19 +149,21 @@ How the system operates:
 
 ## 1. GPS hold and Flight to waypoints functions
 
-Как уже было сказано ранее, на дроне установлен "универсальный" модуль Liberty-Link, принимающий команды с платформы и корректирующий положение дрона, вмешиваясь в сигнал с пульта управления (подробнее об этом в следующих пунктах). 
+As stated earlier, drone is implemented with "universal" module Liberty-Link, receiving commands from platform and adjusting drone position, intervening in remote control signal (More in the following paragraphs). 
 
-В Liberty-Link будет встроенный GPS модуль, и, соответственно, возможность поддержания положения по GPS и следования по точкам. Результат работы алгоритма поддержания позиции по GPS (кликабельно):
+GPS module will be built in Liberty-Link, so is ability to maintain and follow GPS points. Result on maintaining gps position. 
+
+(clickable):
 [![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-12%20(5).png)](https://www.youtube.com/watch?v=x364giIt6lc&ab_channel=AMLSMosPolytech)
 
-GPS-модуль будет использоваться из семейства UBlox (например, UBlox Neo-M8). Установлено будет 1 или 3 (для минимизации погрешности) модуля.
+GPS-module will be from the UBlox group  (for instance, UBlox Neo-M8). There are will be 1 or 3 (to minimize the error) modules.
 
 ![GPS Module](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/liberty-x_front_cutout_2_small_gps.png "GPS Module")
 
-Модули работают по UART-интерфейсу. Настроены на частоту отправки 5 раз в секунду. Прошивка Liberty-Link будет читать данные с модулей и вычислять координаты текущего положения.
+Modules operate via UART, configured to send 5 times per second. The Liberty-Link firmware will read data from the modules and calculate the coordinates of the current position.
 
-### 1.1. Чтение GPS
-Чтение данных с модуля в буфер выглядит так:
+### 1.1. Serial reading
+Reading data from a module into a buffer looks like this:
 
 ```cpp
 // Read data from the GPS module
@@ -189,9 +190,9 @@ while (GPS_serial.available() && new_line_found == 0) {
 }
 ```
 
-### 1.2. Вычисление текущего положения дрона
-После, из заполненного буфера вычисляются широта, долгота, тип корректировки (2D, 3D) и количество спутников.
-Парсинг GPS данных протокола UBlox выглядит так:
+### 1.2. UBlox GPS parsing
+After, latitude, longitude, type of correction are calculated from the filled buffer(2D, 3D) and the number of satellites.
+Parsing GPS data of the UBlox protocol looks like this:
 
 ```cpp
 // If the software has detected a new NMEA line it will check if it's a valid line that can be used
@@ -291,26 +292,26 @@ if (new_line_found == 1) {
 }
 ```
 
-### 1.3. Установка waypoint
-Далее, с полученными данными и происходит самая магия. Для включения поддержания текущего положения достаточно установить флаг `waypoint_set = 1;` и установить текущие координаты как waypoint:
+### 1.3. Set current waypoint
+Then, when needed data is received main magic happens. To enable maintaining of the current position will be enough to set the flag `waypoint_set = 1;` and set current coordinates as waypoint:
 ```cpp
 l_lat_waypoint = l_lat_gps;
 l_lon_waypoint = l_lon_gps;
 ```
 
-После этого, начнётся вычисление ошибки в координатах и корректировка с помощью PD - регулятора. Для D - составляющей используется rotation memory
+After that, the calculation of the error in the coordinates will begin, correction works with help of PD - regulator. For D - component we use rotation memory
 
-### 1.4. Изменение waypoint (для полёта по точкам)
-Если просто задать новые `l_lat_waypoint` и `l_lon_wayoint`, находящиеся на большом удалении от дрона, он не сможет нормально прилететь и стабилизироваться на этих координатах. Для плавного изменения можно использовать переменные `l_lat_gps_float_adjust` и `l_lon_gps_float_adjust`. Это переменные типа `float`, изменяя которые, `l_lat_waypoint` и `l_lon_waypoint` будут плавно меняться.
+### 1.4. Waypoint edit (To fly to waypoints)
+If you just set the new `l_lat_waypoint` and `l_lon_wayoint`, which are located at a great distance from the drone, the drone will not be able to fly normally and stabilize at these coordinates. For smooth adjustments `l_lat_gps_float_adjust` and `l_lon_gps_float_adjust` can be used. These are `float` variables, changing which will smoothly shifts `l_lat_waypoint` and `l_lon_waypoint`.
 
-Например, если в основном цикле постоянно прибавлять некую величину к этим переменным
+For example, if in the main loop you will constantly add a certain value to these variables.
 ```cpp
 l_lat_gps_float_adjust += 0.0015;
 ```
-при установленном waypoint, дрон будет плавно перемещаться в заданном направлении.
-В дальнейшим это будет использоваться для плавного ускорения и замедления во время движения к точке
+With setted waypoint, the drone will move smoothly in the given direction.
+In the future, this will be used for smooth acceleration and deceleration while moving to the point.
 
-### 1.5. Стабилизация по Waypoint
+### 1.5. Waypoint stabilization
 
 ```cpp
 if (waypoint_set == 1) {                           
