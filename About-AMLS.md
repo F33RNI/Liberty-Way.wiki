@@ -429,5 +429,6 @@ else if (actual_compass_heading >= 360) actual_compass_heading -= 360;
 ```
 
 It is clear that the angle from the compass can also be used to maintain the yaw angle of the drone as a whole. With point-to-point flights, this may be realized. But at the moment, there is no urgent need for this, because after the start of optical stabilization, its algorithm is able to correct the drone regardless of its yaw angle. Also, during optical stabilization, the yaw angle is automatically corrected.
+
 ------------
 
