@@ -51,7 +51,9 @@ https://github.com/XxOinvizioNxX/Liberty-Way
 GPS-модуль будет использоваться из семейства UBlox (например, UBlox Neo-M8). Установлено будет 1 или 3 (для минимизации погрешности) модуля.
 Модули работают по UART-интерфейсу. Настроены на частоту отправки 5 раз в секунду.
 Прошивка Liberty-Link будет читать данные с модулей и вычислять координаты текущего положения
-    // Read data from the GPS module
+Чтение данных с модуля в буфер выглядит так:
+
+    	// Read data from the GPS module
     	while (GPS_serial.available() && new_line_found == 0) {
     		// Stay in this loop as long as there is serial information from the GPS available.
     		char read_serial_byte = GPS_serial.read();
