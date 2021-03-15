@@ -18,7 +18,7 @@ https://github.com/XxOinvizioNxX/Liberty-Way
       * [1.1. Serial reading](#11-serial-reading)
       * [1.2. UBlox GPS parsing](#12-ublox-gps-parsing)
       * [1.3. Set current waypoint](#13-set-current-waypoint)
-      * [1.4. Waypoint edition (To fly to waypoints)](#14-waypoint-edit-(to-fly-to-waypoints))
+      * [1.4. Waypoint edition (To fly to waypoints)](#14-waypoint-edit-to-fly-to-waypoints)
       * [1.5. Waypoint stabilization](#15-waypoint-stabilization)
 
 -----------
