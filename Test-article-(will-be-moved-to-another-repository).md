@@ -20,8 +20,9 @@ https://github.com/XxOinvizioNxX/Liberty-Way
       * [1.3. Set current waypoint](#13-set-current-waypoint)
       * [1.4. Waypoint edition (To fly to waypoints)](#14-waypoint-edit-to-fly-to-waypoints)
       * [1.5. Waypoint stabilization](#15-waypoint-stabilization)
-   * [2. Compass](#2-compass)
-   * [3. Altitude stabilization (barometer)](#3-altitude-stabilization-barometer)
+   * [2. GPS following](#2-gps-following)
+   * [3. Compass](#3-compass)
+   * [4. Altitude stabilization (barometer)](#4-altitude-stabilization-barometer)
 
 -----------
 
@@ -294,9 +295,19 @@ if (waypoint_set == 1) {
 
 ```
 
+## 2. GPS following
+The main part of stabilization using GPS coordinates was the development of an algorithm for predicting the position of the drone. The simplest idea is to use a mathematical calculation of the next drone position. This is calculated for the most accurate positioning in relation to the landing platform.
+
+At the beginning we developed a simple algorithm for calculating the coefficient of coordinate change. Development was done using Python. At the stage of testing this algorithm, the problem of simulating the generation of GPS coordinates arose. To solve this problem, many different resources were used: from open source homemade navigators to trying to use the Google Maps API, Yandex Maps or 2GIS. And only after a 3 month, we thought of a simple change of values for some delta with drawing in MatPlotLib or PyQtGraph. 
+Prior to this, all testing of the algorithm was carried out using the PX4 firmware toolkit, the Gazebo drone motion simulator. As a result, many formalities were overcome in terms of communicating with the simulator and increasing productivity(click on picture to see the video).
+
+[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-11%20(6).png)](https://youtu.be/Rg-Y_fl4BKQ)
+
+The end result is an error in the predicted boundaries of the range from 0 to 70 centimeters.
+
 -----------
 
-## 2. Compass
+## 3. Compass
 До момента оптической стабилизации (во время GPS стабилизации), для вычисления вектора корректировки по GPS требуется знать точный угол по компасу. Для этого используется встроенный в GPS модуль компас.
 
 Т.к. во время полёта меняются углы крена и тангажа, требуется корректировать значения с компаса.
@@ -325,7 +336,7 @@ else if (actual_compass_heading >= 360) actual_compass_heading -= 360;
 
 -----------
 
-## 3. Altitude stabilization (barometer)
+## 4. Altitude stabilization (barometer)
 До момента оптической стабилизации (во время GPS стабилизации), наш модуль Liberty-Link будет иметь возможность поддержания высоты при помощи барометра.
 
 На платформе, так же, как и в Liberty-Link будут установлены следующие барометры MS5611
