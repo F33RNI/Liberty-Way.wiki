@@ -13,20 +13,20 @@ https://github.com/XxOinvizioNxX/Liberty-Way
 -----------
 
 ## Оглавление
-   * [0. How it works?](#0-how-it-works)
-   * [1. GPS hold and Flight to waypoints functions](#1-gps-hold-and-flight-to-waypoints-functions)
-      * [1.1. Serial reading](#11-serial-reading)
-      * [1.2. UBlox GPS parsing](#12-ublox-gps-parsing)
-      * [1.3. Set current waypoint](#13-set-current-waypoint)
-      * [1.4. Waypoint edition (To fly to waypoints)](#14-waypoint-edit-to-fly-to-waypoints)
-      * [1.5. Waypoint stabilization](#15-waypoint-stabilization)
-   * [2. GPS following](#2-gps-following)
-   * [3. Compass](#3-compass)
-   * [4. Altitude stabilization (barometer)](#4-altitude-stabilization-barometer)
-   * [5. Optical stabilization](#5-optical-stabilization)
-   * [6. Eitude AMLS Platform](#6-eitude-amls-platform)
-      * [6.1. Grabbing system](#61-grabbing-system)
-      * [6.2. Weather protection system](#62-weather-protection-system)
+   * [0. Как это работает?](#0-how-it-works)
+   * [1. Удержание по GPS и полёт по точкам](#1-gps-hold-and-flight-to-waypoints-functions)
+      * [1.1. Чтение данных из UART](#11-serial-reading)
+      * [1.2. Парсинг протокола UBlox](#12-ublox-gps-parsing)
+      * [1.3. Установка текущей путевой точки](#13-set-current-waypoint)
+      * [1.4. Изменение точек (Чтобы летать по координатам)](#14-waypoint-edit-to-fly-to-waypoints)
+      * [1.5. Удержание конкретной позиции](#15-waypoint-stabilization)
+   * [2. Следование за платформой](#2-gps-following)
+   * [3. Компас](#3-compass)
+   * [4. Удержание высоты (барометр)](#4-altitude-stabilization-barometer)
+   * [5. Оптическая стабилизация](#5-optical-stabilization)
+   * [6. Платформа Eitude](#6-eitude-amls-platform)
+      * [6.1. Система захватов](#61-grabbing-system)
+      * [6.2. Крыша](#62-weather-protection-system)
 
 -----------
 
@@ -300,14 +300,14 @@ if (waypoint_set == 1) {
 ```
 
 ## 2. GPS following
-The main part of stabilization using GPS coordinates was the development of an algorithm for predicting the position of the drone. The simplest idea is to use a mathematical calculation of the next drone position. This is calculated for the most accurate positioning in relation to the landing platform.
+Основной задачей стабилизации по GPS-координатам стала разработка алгоритма предсказания положения дрона. Самым простым способом представилось использовать математический расчет следующего положения дрона. Это вычисляется для наиболее точного позиционирования дрона в отношении посадочной платформы.
 
-At the beginning we developed a simple algorithm for calculating the coefficient of coordinate change. Development was done using Python. At the stage of testing this algorithm, the problem of simulating the generation of GPS coordinates arose. To solve this problem, many different resources were used: from open source homemade navigators to trying to use the Google Maps API, Yandex Maps or 2GIS. And only after a 3 month, we thought of a simple change of values for some delta with drawing in MatPlotLib or PyQtGraph. 
-Prior to this, all testing of the algorithm was carried out using the PX4 firmware toolkit, the Gazebo drone motion simulator. As a result, many formalities were overcome in terms of communicating with the simulator and increasing productivity(click on picture to see the video).
+Для начала был придуман простейший алгоритм расчета коэффициента изменения координат. Реализация производилась на языке Python. На этапе тестирования данного алгоритма встала проблема симуляции генерации GPS-координат. Дабы разрешить эту проблему, было испробовано много различных ресурсов: от открытых исходных кодов самодельных навигаторов до попытки использовать API Google Maps, Yandex Maps или 2GIS. И лишь спустя семестр мы додумались до простого изменения значений по некоторой дельте с отрисовкой в MatPlotLib либо PyQtGraph. До этого всё тестирование алгоритма производилось с использованием инструментария прошивки PX4, симулятора движения дрона Gazebo. Как следствие было преодолено много формальностей в вопросах общения с симулятором и увеличением производительности.
 
+Видео работы алгоритма предсказания GPS координат (кликабельно)
 [![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-11%20(6).png)](https://youtu.be/Rg-Y_fl4BKQ)
 
-The end result is an error in the predicted boundaries of the range from 0 to 70 centimeters.
+Конечный результат ошибки предсказанных координат достиг диапазона от 0 до 70 см.
 
 -----------
 
@@ -336,7 +336,7 @@ if (actual_compass_heading < 0) actual_compass_heading += 360;
 else if (actual_compass_heading >= 360) actual_compass_heading -= 360;
 ```
 
-Понятно, что угол с компаса можно использовать и для поддержания угла рыскания дрона в целом. При полётах по точкам это, возможно, будет реализовано. Но данный момент, острой необходимости в этом нет, т.к. после начала оптической стабилизации, её алгоритм способен корректировать дрон независимо от его угла рыскания. Также, во время оптической стабилизации угол рыскания автоматически корректируется.
+Понятно, что угол с компаса можно использовать и для поддержания угла рыскания дрона в целом. При полётах по точкам это, возможно, будет реализовано. Но данный момент, острой необходимости в этом нет, т.к. после начала оптической стабилизации, её алгоритм способен корректировать дрон независимо от его угла рыскания. Также, во время оптической стабилизации угол автоматически корректируется.
 
 -----------
 
@@ -348,6 +348,9 @@ else if (actual_compass_heading >= 360) actual_compass_heading -= 360;
 ![MS5611](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/ms5611_barometer.png "MS5611") 
 
 Согласно документации, разрешение по высоте составляет 10см. Алгоритм будет брать значения давления и, пропуская его через ПИД-регулятор, стабилизировать высоту дрона, изменяя Throttle (3-ий канал).
+
+Видео работы алгоритма удержания высоты по барометру (кликабельно):
+[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/youtube_pressure_holding.png)](https://youtu.be/xmvcGeZzEfc)
 
 Во время полёта по waypoint setpoint давления будет уменьшаться, для повышения высоты (лететь по прямой безопаснее на большой высоте, чтобы ни во что не врезаться). А во время стабилизации по GPS (когда дрон находится уже близко к платформе), дрону будет задан setpoint по давлению такой, чтобы соответствовать ~1.5-2м высоты над платформой. 
 
