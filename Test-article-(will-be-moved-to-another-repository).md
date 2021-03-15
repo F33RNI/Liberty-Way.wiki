@@ -24,8 +24,9 @@ https://github.com/XxOinvizioNxX/Liberty-Way
    * [3. Compass](#3-compass)
    * [4. Altitude stabilization (barometer)](#4-altitude-stabilization-barometer)
    * [5. Optical stabilization](#5-optical-stabilization)
-   * [6. Grabbing system](#6-grabbing-system)
-   * [7. Weather protection system](#7-weather-protection-system)
+   * [6. Eitude AMLS Platform](#6-eitude-amls-platform)
+      * [6.1. Grabbing system](#61-grabbing-system)
+      * [6.2. Weather protection system](#62-weather-protection-system)
 
 -----------
 
@@ -357,16 +358,15 @@ else if (actual_compass_heading >= 360) actual_compass_heading -= 360;
 
 -----------
 
-## 6. Grabbing system
+## 6. Eitude AMLS Platform
+### 6.1. Grabbing system
 As you may know it doesn't matter how good is our stabilization but without grabbing system drone will crush eventually. In this regard we developed a 3D model of a grabbing system with 4 grips with hook in the end of each one this will allow to slowly grab the drone while it lands and hold it in place after landing.
 
 ![Screenshot](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2020-11-17_14-09-25.png "Screenshot")
 
 ![Screenshot](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2020-11-17_14-11-52.png "Screenshot")
 
------------
-
-## 7. Weather protection system
+### 6.2. Weather protection system
 
 As for the weather protection we developed a 3D model to create a roof that will protect the drone from weather conditions while it is on the platform.
 The AMLS roof mechanism is a scissor mechanism covered with a tarpaulin, which are located on the edges of the platform and after a successful landing, the mechanisms on both sides of the platform will close and protect the drone from external influences. The roof structure itself makes it quite light and strong, and the scissor mechanism allows you to simply fold and unfold, moreover, the assembly of such a mechanism will be simple and reliable.
