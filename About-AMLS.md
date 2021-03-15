@@ -148,3 +148,245 @@ How the system operates:
 - After landing is complite,platform starts maintenance work and in order to protect the drone frome external influence, program enables weather protection and closes the roof above landing area.
 - Landing accomplished!  
 
+## 1. GPS hold and Flight to waypoints functions
+
+Как уже было сказано ранее, на дроне установлен "универсальный" модуль Liberty-Link, принимающий команды с платформы и корректирующий положение дрона, вмешиваясь в сигнал с пульта управления (подробнее об этом в следующих пунктах). 
+
+В Liberty-Link будет встроенный GPS модуль, и, соответственно, возможность поддержания положения по GPS и следования по точкам. Результат работы алгоритма поддержания позиции по GPS (кликабельно):
+[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-12%20(5).png)](https://www.youtube.com/watch?v=x364giIt6lc&ab_channel=AMLSMosPolytech)
+
+GPS-модуль будет использоваться из семейства UBlox (например, UBlox Neo-M8). Установлено будет 1 или 3 (для минимизации погрешности) модуля.
+
+![GPS Module](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/liberty-x_front_cutout_2_small_gps.png "GPS Module")
+
+Модули работают по UART-интерфейсу. Настроены на частоту отправки 5 раз в секунду. Прошивка Liberty-Link будет читать данные с модулей и вычислять координаты текущего положения.
+
+### 1.1. Чтение GPS
+Чтение данных с модуля в буфер выглядит так:
+
+```cpp
+// Read data from the GPS module
+while (GPS_serial.available() && new_line_found == 0) {
+	// Stay in this loop as long as there is serial information from the GPS available
+	char read_serial_byte = GPS_serial.read();
+	if (read_serial_byte == '$') {
+		// Clear the old data from the incomming buffer array if the new byte equals a $ character
+		for (message_counter = 0; message_counter <= 99; message_counter++) {
+			incomming_message[message_counter] = '-';
+		}
+		// Reset the message_counter variable because we want to start writing at the begin of the array
+		message_counter = 0;
+	}
+	// If the received byte does not equal a $ character, increase the message_counter variable
+	else if (message_counter <= 99)
+		message_counter++;
+	
+	// Write the new received byte to the new position in the incomming_message array
+	incomming_message[message_counter] = read_serial_byte;
+
+	// Every NMEA line end with a '*'. If this character is detected the new_line_found variable is set to 1
+	if (read_serial_byte == '*') new_line_found = 1;
+}
+```
+
+### 1.2. Вычисление текущего положения дрона
+После, из заполненного буфера вычисляются широта, долгота, тип корректировки (2D, 3D) и количество спутников.
+Парсинг GPS данных протокола UBlox выглядит так:
+
+```cpp
+// If the software has detected a new NMEA line it will check if it's a valid line that can be used
+if (new_line_found == 1) {
+	// Reset the new_line_found variable for the next line
+	new_line_found = 0;
+	if (incomming_message[4] == 'L' && incomming_message[5] == 'L' && incomming_message[7] == ',') {
+		// When there is no GPS fix or latitude/longitude information available
+		// Set some variables to 0 if no valid information is found by the GPS module. This is needed for GPS lost when flying
+		l_lat_gps = 0;
+		l_lon_gps = 0;
+		lat_gps_previous = 0;
+		lon_gps_previous = 0;
+		number_used_sats = 0;
+	}
+	// If the line starts with GA and if there is a GPS fix we can scan the line for the latitude, longitude and number of satellites
+	if (incomming_message[4] == 'G' && incomming_message[5] == 'A' && (incomming_message[44] == '1' || incomming_message[44] == '2')) {
+		// Filter the minutes for the GGA line multiplied by 10
+		lat_gps_actual = ((int)incomming_message[19] - 48) * (long)10000000;
+		lat_gps_actual += ((int)incomming_message[20] - 48) * (long)1000000;
+		lat_gps_actual += ((int)incomming_message[22] - 48) * (long)100000;
+		lat_gps_actual += ((int)incomming_message[23] - 48) * (long)10000;
+		lat_gps_actual += ((int)incomming_message[24] - 48) * (long)1000;
+		lat_gps_actual += ((int)incomming_message[25] - 48) * (long)100;
+		lat_gps_actual += ((int)incomming_message[26] - 48) * (long)10;
+		// To convert the minutes to degrees we need to divide the minutes by 6
+		lat_gps_actual /= (long)6;
+		// Add the degrees multiplied by 10
+		lat_gps_actual += ((int)incomming_message[17] - 48) * (long)100000000;
+		lat_gps_actual += ((int)incomming_message[18] - 48) * (long)10000000;
+		// Divide everything by 10
+		lat_gps_actual /= 10;
+
+		// Filter the minutes for the GGA line multiplied by 10
+		lon_gps_actual = ((int)incomming_message[33] - 48) * (long)10000000; 
+		lon_gps_actual += ((int)incomming_message[34] - 48) * (long)1000000;
+		lon_gps_actual += ((int)incomming_message[36] - 48) * (long)100000;
+		lon_gps_actual += ((int)incomming_message[37] - 48) * (long)10000;
+		lon_gps_actual += ((int)incomming_message[38] - 48) * (long)1000;
+		lon_gps_actual += ((int)incomming_message[39] - 48) * (long)100;
+		lon_gps_actual += ((int)incomming_message[40] - 48) * (long)10;
+		// To convert the minutes to degrees we need to divide the minutes by 6
+		lon_gps_actual /= (long)6;
+		// Add the degrees multiplied by 10
+		lon_gps_actual += ((int)incomming_message[30] - 48) * (long)1000000000;
+		lon_gps_actual += ((int)incomming_message[31] - 48) * (long)100000000;
+		lon_gps_actual += ((int)incomming_message[32] - 48) * (long)10000000;
+		// Divide everything by 10
+		lon_gps_actual /= 10;
+
+		if (incomming_message[28] == 'N')
+			// When flying north of the equator the latitude_north variable will be set to 1
+			latitude_north = 1;
+		else
+			// When flying south of the equator the latitude_north variable will be set to 0
+			latitude_north = 0;
+
+		if (incomming_message[42] == 'E')
+			// When flying east of the prime meridian the longiude_east variable will be set to 1
+			longiude_east = 1;
+		else
+			// When flying west of the prime meridian the longiude_east variable will be set to 0
+			longiude_east = 0;
+			
+		// Filter the number of satillites from the GGA line
+		number_used_sats = ((int)incomming_message[46] - 48) * (long)10;
+		number_used_sats += (int)incomming_message[47] - 48;
+
+		if (lat_gps_previous == 0 && lon_gps_previous == 0) {
+			// If this is the first time the GPS code is used
+			// Set the lat_gps_previous variable to the lat_gps_actual variable
+			lat_gps_previous = lat_gps_actual;
+			// Set the lon_gps_previous variable to the lon_gps_actual variable
+			lon_gps_previous = lon_gps_actual;
+		}
+
+		// Divide the difference between the new and previous latitude by ten
+		lat_gps_loop_add = (float)(lat_gps_actual - lat_gps_previous) / 10.0;
+		// Divide the difference between the new and previous longitude by ten
+		lon_gps_loop_add = (float)(lon_gps_actual - lon_gps_previous) / 10.0;
+
+		// Set the l_lat_gps variable to the previous latitude value
+		l_lat_gps = lat_gps_previous;
+		// Set the l_lon_gps variable to the previous longitude value
+		l_lon_gps = lon_gps_previous;
+
+		// Remember the new latitude value in the lat_gps_previous variable for the next loop
+		lat_gps_previous = lat_gps_actual;
+		// Remember the new longitude value in the lat_gps_previous variable for the next loop
+		lon_gps_previous = lon_gps_actual;
+	}
+
+	// If the line starts with SA and if there is a GPS fix we can scan the line for the fix type (none, 2D or 3D)
+	if (incomming_message[4] == 'S' && incomming_message[5] == 'A')
+		fix_type = (int)incomming_message[9] - 48;
+
+}
+```
+
+### 1.3. Установка waypoint
+Далее, с полученными данными и происходит самая магия. Для включения поддержания текущего положения достаточно установить флаг `waypoint_set = 1;` и установить текущие координаты как waypoint:
+```cpp
+l_lat_waypoint = l_lat_gps;
+l_lon_waypoint = l_lon_gps;
+```
+
+После этого, начнётся вычисление ошибки в координатах и корректировка с помощью PD - регулятора. Для D - составляющей используется rotation memory
+
+### 1.4. Изменение waypoint (для полёта по точкам)
+Если просто задать новые `l_lat_waypoint` и `l_lon_wayoint`, находящиеся на большом удалении от дрона, он не сможет нормально прилететь и стабилизироваться на этих координатах. Для плавного изменения можно использовать переменные `l_lat_gps_float_adjust` и `l_lon_gps_float_adjust`. Это переменные типа `float`, изменяя которые, `l_lat_waypoint` и `l_lon_waypoint` будут плавно меняться.
+
+Например, если в основном цикле постоянно прибавлять некую величину к этим переменным
+```cpp
+l_lat_gps_float_adjust += 0.0015;
+```
+при установленном waypoint, дрон будет плавно перемещаться в заданном направлении.
+В дальнейшим это будет использоваться для плавного ускорения и замедления во время движения к точке
+
+### 1.5. Стабилизация по Waypoint
+
+```cpp
+if (waypoint_set == 1) {                           
+	//If the waypoints are stored
+	
+	// Adjust l_lat_waypoint
+	if (l_lat_gps_float_adjust > 1) {
+		l_lat_waypoint++;
+		l_lat_gps_float_adjust--;
+	}
+	if (l_lat_gps_float_adjust < -1) {
+		l_lat_waypoint--;
+		l_lat_gps_float_adjust++;
+	}
+
+	// Adjust l_lon_waypoint
+	if (l_lon_gps_float_adjust > 1) {
+		l_lon_waypoint++;
+		l_lon_gps_float_adjust--;
+	}
+	if (l_lon_gps_float_adjust < -1) {
+		l_lon_waypoint--;
+		l_lon_gps_float_adjust++;
+	}
+
+	// Calculate the latitude error between waypoint and actual position
+	gps_lon_error = l_lon_waypoint - l_lon_gps;
+	// Calculate the longitude error between waypoint and actual position
+	gps_lat_error = l_lat_gps - l_lat_waypoint;
+
+	// Subtract the current memory position to make room for the new value
+	gps_lat_total_avarage -= gps_lat_rotating_mem[gps_rotating_mem_location];
+	// Calculate the new change between the actual pressure and the previous measurement
+	gps_lat_rotating_mem[gps_rotating_mem_location] = gps_lat_error - gps_lat_error_previous;
+	// Add the new value to the long term avarage value
+	gps_lat_total_avarage += gps_lat_rotating_mem[gps_rotating_mem_location];
+
+	// Subtract the current memory position to make room for the new value
+	gps_lon_total_avarage -= gps_lon_rotating_mem[gps_rotating_mem_location];
+	// Calculate the new change between the actual pressure and the previous measurement
+	gps_lon_rotating_mem[gps_rotating_mem_location] = gps_lon_error - gps_lon_error_previous;
+	// Add the new value to the long term avarage value
+	gps_lon_total_avarage += gps_lon_rotating_mem[gps_rotating_mem_location];
+	
+	// Increase the rotating memory location
+	gps_rotating_mem_location++;
+	if (gps_rotating_mem_location == 35)
+		// Start at 0 when the memory location 35 is reached
+		gps_rotating_mem_location = 0;
+
+	// Remember the error for the next loop
+	gps_lat_error_previous = gps_lat_error;
+	gps_lon_error_previous = gps_lon_error;
+
+	//Calculate the GPS pitch and roll correction as if the nose of the multicopter is facing north.
+	//The Proportional part = (float)gps_lat_error * gps_p_gain.
+	//The Derivative part = (float)gps_lat_total_avarage * gps_d_gain.
+	gps_pitch_adjust_north = (float)gps_lat_error * gps_p_gain + (float)gps_lat_total_avarage * gps_d_gain;
+	gps_roll_adjust_north = (float)gps_lon_error * gps_p_gain + (float)gps_lon_total_avarage * gps_d_gain;
+
+	if (!latitude_north)
+		// Invert the pitch adjustmet because the quadcopter is flying south of the equator
+		gps_pitch_adjust_north *= -1;
+	if (!longiude_east)
+		// Invert the roll adjustmet because the quadcopter is flying west of the prime meridian
+		gps_roll_adjust_north *= -1;
+
+	//Because the correction is calculated as if the nose was facing north, we need to convert it for the current heading.
+	gps_roll_adjust = ((float)gps_roll_adjust_north * cos(angle_yaw * 0.017453)) + ((float)gps_pitch_adjust_north * cos((angle_yaw - 90) * 0.017453));
+	gps_pitch_adjust = ((float)gps_pitch_adjust_north * cos(angle_yaw * 0.017453)) + ((float)gps_roll_adjust_north * cos((angle_yaw + 90) * 0.017453));
+
+	//Limit the maximum correction to 300. This way we still have full controll with the pitch and roll stick on the transmitter.
+	if (gps_roll_adjust > 300) gps_roll_adjust = 300;
+	if (gps_roll_adjust < -300) gps_roll_adjust = -300;
+	if (gps_pitch_adjust > 300) gps_pitch_adjust = 300;
+	if (gps_pitch_adjust < -300) gps_pitch_adjust = -300;
+}
+
+```
