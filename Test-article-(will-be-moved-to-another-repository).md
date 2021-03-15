@@ -14,7 +14,7 @@ https://github.com/XxOinvizioNxX/Liberty-Way
 
 ## Table of contents
    * [0. How it works?](#0-how-it-works)
-   * [1. GPS hold function](#1-gps-hold-function)
+   * [1. GPS hold and Flight to waypoints functions](#1-gps-hold-and-flight-to-waypoints-functions)
       * [1.1. Serial reading](#11-serial-reading)
       * [1.2. UBlox GPS parsing](#12-ublox-gps-parsing)
       * [1.3. Set current waypoint](#13-set-current-waypoint)
