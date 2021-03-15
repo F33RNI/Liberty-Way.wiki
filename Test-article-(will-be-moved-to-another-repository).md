@@ -58,24 +58,124 @@ https://github.com/XxOinvizioNxX/Liberty-Way
 ```cpp
 // Read data from the GPS module
 while (GPS_serial.available() && new_line_found == 0) {
-	// Stay in this loop as long as there is serial information from the GPS available.
+	// Stay in this loop as long as there is serial information from the GPS available
 	char read_serial_byte = GPS_serial.read();
 	if (read_serial_byte == '$') {
 		// Clear the old data from the incomming buffer array if the new byte equals a $ character
 		for (message_counter = 0; message_counter <= 99; message_counter++) {
 			incomming_message[message_counter] = '-';
 		}
-		//Reset the message_counter variable because we want to start writing at the begin of the array.
+		// Reset the message_counter variable because we want to start writing at the begin of the array
 		message_counter = 0;
 	}
-	//If the received byte does not equal a $ character, increase the message_counter variable.
+	// If the received byte does not equal a $ character, increase the message_counter variable
 	else if (message_counter <= 99)
 		message_counter++;
 	
-	// Write the new received byte to the new position in the incomming_message array.
+	// Write the new received byte to the new position in the incomming_message array
 	incomming_message[message_counter] = read_serial_byte;
 
-	// Every NMEA line end with a '*'. If this character is detected the new_line_found variable is set to 1.
+	// Every NMEA line end with a '*'. If this character is detected the new_line_found variable is set to 1
 	if (read_serial_byte == '*') new_line_found = 1;
 }
+```
+
+
+```cpp
+// If the software has detected a new NMEA line it will check if it's a valid line that can be used
+if (new_line_found == 1) {
+	// Reset the new_line_found variable for the next line
+	new_line_found = 0;
+	if (incomming_message[4] == 'L' && incomming_message[5] == 'L' && incomming_message[7] == ',') {
+		// When there is no GPS fix or latitude/longitude information available
+		// Set some variables to 0 if no valid information is found by the GPS module. This is needed for GPS lost when flying
+		l_lat_gps = 0;
+		l_lon_gps = 0;
+		lat_gps_previous = 0;
+		lon_gps_previous = 0;
+		number_used_sats = 0;
+	}
+	// If the line starts with GA and if there is a GPS fix we can scan the line for the latitude, longitude and number of satellites
+	if (incomming_message[4] == 'G' && incomming_message[5] == 'A' && (incomming_message[44] == '1' || incomming_message[44] == '2')) {
+		// Filter the minutes for the GGA line multiplied by 10
+		lat_gps_actual = ((int)incomming_message[19] - 48) * (long)10000000;
+		lat_gps_actual += ((int)incomming_message[20] - 48) * (long)1000000;
+		lat_gps_actual += ((int)incomming_message[22] - 48) * (long)100000;
+		lat_gps_actual += ((int)incomming_message[23] - 48) * (long)10000;
+		lat_gps_actual += ((int)incomming_message[24] - 48) * (long)1000;
+		lat_gps_actual += ((int)incomming_message[25] - 48) * (long)100;
+		lat_gps_actual += ((int)incomming_message[26] - 48) * (long)10;
+		// To convert the minutes to degrees we need to divide the minutes by 6
+		lat_gps_actual /= (long)6;
+		// Add the degrees multiplied by 10
+		lat_gps_actual += ((int)incomming_message[17] - 48) * (long)100000000;
+		lat_gps_actual += ((int)incomming_message[18] - 48) * (long)10000000;
+		// Divide everything by 10
+		lat_gps_actual /= 10;
+
+		// Filter the minutes for the GGA line multiplied by 10
+		lon_gps_actual = ((int)incomming_message[33] - 48) * (long)10000000; 
+		lon_gps_actual += ((int)incomming_message[34] - 48) * (long)1000000;
+		lon_gps_actual += ((int)incomming_message[36] - 48) * (long)100000;
+		lon_gps_actual += ((int)incomming_message[37] - 48) * (long)10000;
+		lon_gps_actual += ((int)incomming_message[38] - 48) * (long)1000;
+		lon_gps_actual += ((int)incomming_message[39] - 48) * (long)100;
+		lon_gps_actual += ((int)incomming_message[40] - 48) * (long)10;
+		// To convert the minutes to degrees we need to divide the minutes by 6
+		lon_gps_actual /= (long)6;
+		// Add the degrees multiplied by 10
+		lon_gps_actual += ((int)incomming_message[30] - 48) * (long)1000000000;
+		lon_gps_actual += ((int)incomming_message[31] - 48) * (long)100000000;
+		lon_gps_actual += ((int)incomming_message[32] - 48) * (long)10000000;
+		// Divide everything by 10
+		lon_gps_actual /= 10;
+
+		if (incomming_message[28] == 'N')
+			// When flying north of the equator the latitude_north variable will be set to 1
+			latitude_north = 1;
+		else
+			// When flying south of the equator the latitude_north variable will be set to 0
+			latitude_north = 0;
+
+		if (incomming_message[42] == 'E')
+			// When flying east of the prime meridian the longiude_east variable will be set to 1
+			longiude_east = 1;
+		else
+			// When flying west of the prime meridian the longiude_east variable will be set to 0
+			longiude_east = 0;
+			
+		// Filter the number of satillites from the GGA line
+		number_used_sats = ((int)incomming_message[46] - 48) * (long)10;
+		number_used_sats += (int)incomming_message[47] - 48;
+
+		if (lat_gps_previous == 0 && lon_gps_previous == 0) {
+			// If this is the first time the GPS code is used
+			// Set the lat_gps_previous variable to the lat_gps_actual variable
+			lat_gps_previous = lat_gps_actual;
+			// Set the lon_gps_previous variable to the lon_gps_actual variable
+			lon_gps_previous = lon_gps_actual;
+		}
+
+		// Divide the difference between the new and previous latitude by ten
+		lat_gps_loop_add = (float)(lat_gps_actual - lat_gps_previous) / 10.0;
+		// Divide the difference between the new and previous longitude by ten
+		lon_gps_loop_add = (float)(lon_gps_actual - lon_gps_previous) / 10.0;
+
+		// Set the l_lat_gps variable to the previous latitude value
+		l_lat_gps = lat_gps_previous;
+		// Set the l_lon_gps variable to the previous longitude value
+		l_lon_gps = lon_gps_previous;
+
+		// Remember the new latitude value in the lat_gps_previous variable for the next loop
+		lat_gps_previous = lat_gps_actual;
+		// Remember the new longitude value in the lat_gps_previous variable for the next loop
+		lon_gps_previous = lon_gps_actual;
+	}
+
+	// If the line starts with SA and if there is a GPS fix we can scan the line for the fix type (none, 2D or 3D)
+	if (incomming_message[4] == 'S' && incomming_message[5] == 'A')
+		fix_type = (int)incomming_message[9] - 48;
+
+}
+
 ```
