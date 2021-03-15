@@ -1,9 +1,34 @@
+# Autonomous Multirotor Landing System (AMLS) - EN
 
+![Logo](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/logo_book.png "Logo")
 
-ENG 
+## The goal: Automatically land a drone on a platform in motion
 
+### AMLS Article
+In this Article we will describe AMLS project, namely, AMLS Optical stabilization, GPS holding, GPS following, Altitude holding, grapling system and Weather protection system, illumination and speed measurment system. Plus we will make clear how it works and how it's done!
 
--------
+### Our main GitHub repository:
+https://github.com/XxOinvizioNxX/Liberty-Way
+
+-----------
+
+## Table of contents
+   * [0. How it works?](#0-how-it-works)
+   * [1. GPS hold and Flight to waypoints functions](#1-gps-hold-and-flight-to-waypoints-functions)
+      * [1.1. Serial reading](#11-serial-reading)
+      * [1.2. UBlox GPS parsing](#12-ublox-gps-parsing)
+      * [1.3. Set current waypoint](#13-set-current-waypoint)
+      * [1.4. Waypoint edition (To fly to waypoints)](#14-waypoint-edit-to-fly-to-waypoints)
+      * [1.5. Waypoint stabilization](#15-waypoint-stabilization)
+   * [2. GPS following](#2-gps-following)
+   * [3. Compass](#3-compass)
+   * [4. Altitude stabilization (barometer)](#4-altitude-stabilization-barometer)
+   * [5. Optical stabilization](#5-optical-stabilization)
+   * [6. Eitude AMLS Platform](#6-eitude-amls-platform)
+      * [6.1. Grabbing system](#61-grabbing-system)
+      * [6.2. Weather protection system](#62-weather-protection-system)
+
+-----------
 
 ## 0. How it works
 The AMLS system consists of two parts:
@@ -33,9 +58,9 @@ How the system operates:
 
 As stated earlier, drone is implemented with "universal" module Liberty-Link, receiving commands from platform and adjusting drone position, intervening in remote control signal (More in the following paragraphs). 
 
-GPS module will be built in Liberty-Link, so is ability to maintain and follow GPS points. Result on maintaining gps position. 
+GPS module will be built in Liberty-Link, so is ability to maintain and follow GPS points. 
 
-(clickable):
+The result of the GPS hold algorithm (clickable):
 [![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-12%20(5).png)](https://www.youtube.com/watch?v=x364giIt6lc&ab_channel=AMLSMosPolytech)
 
 GPS-module will be from the UBlox group  (for instance, UBlox Neo-M8). There are will be 1 or 3 (to minimize the error) modules.
@@ -279,6 +304,7 @@ The main part of stabilization using GPS coordinates was the development of an a
 At the beginning we developed a simple algorithm for calculating the coefficient of coordinate change. Development was done using Python. At the stage of testing this algorithm, the problem of simulating the generation of GPS coordinates arose. To solve this problem, many different resources were used: from open source homemade navigators to trying to use the Google Maps API, Yandex Maps or 2GIS. And only after a 3 month, we thought of a simple change of values for some delta with drawing in MatPlotLib or PyQtGraph. 
 Prior to this, all testing of the algorithm was carried out using the PX4 firmware toolkit, the Gazebo drone motion simulator. As a result, many formalities were overcome in terms of communicating with the simulator and increasing productivity(click on picture to see the video).
 
+The result of the GPS prediction (clickable):
 [![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-11%20(6).png)](https://youtu.be/Rg-Y_fl4BKQ)
 
 The end result is an error in the predicted boundaries of the range from 0 to 70 centimeters.
@@ -322,6 +348,9 @@ The platform, as well as the Liberty-Link, will have MS5611 barometers
 ![MS5611](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/ms5611_barometer.png "MS5611") 
 
 According to the documentation, the height resolution is 10cm. The algorithm will take the pressure values and by passing it through the PID controller will stabilize the drone's altitude by changing the Throttle (3rd channel).
+
+Altitude hold test (clickable):
+[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/youtube_pressure_holding.png)](https://youtu.be/xmvcGeZzEfc)
 
 During the flight along the waypoint setpoint, the pressure will decrease in order to increase the altitude (it is safer to fly in a straight line at a high altitude, so as not to crash into anything). And during GPS stabilization (when the drone is already close to the platform), the drone will be set to a pressure setpoint such that it corresponds to ~ 1.5-2m height above the platform.
 
