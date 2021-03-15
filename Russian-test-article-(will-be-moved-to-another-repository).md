@@ -14,7 +14,7 @@ https://github.com/XxOinvizioNxX/Liberty-Way
 
 ## Оглавление
    * [0. Как это работает?](#0-Как-это-работает)
-   * [1. Удержание по GPS и полёт по точкам](#1-Удержание-по-gps-и-полёт-по-точкам)
+   * [1. Удержание по GPS и полёт по точкам](#1-%D0%A3%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BF%D0%BE-gps-%D0%B8-%D0%BF%D0%BE%D0%BB%D1%91%D1%82-%D0%BF%D0%BE-%D1%82%D0%BE%D1%87%D0%BA%D0%B0%D0%BC)
       * [1.1. Serial reading](#11-serial-reading)
       * [1.2. UBlox GPS parsing](#12-ublox-gps-parsing)
       * [1.3. Set current waypoint](#13-set-current-waypoint)
