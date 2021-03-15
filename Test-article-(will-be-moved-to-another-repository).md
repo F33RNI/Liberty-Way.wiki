@@ -13,9 +13,9 @@ https://github.com/XxOinvizioNxX/Liberty-Way
 -----------
 
 ## Table of contents
-* [0. How it works?](#0-how-it-works)
-* [1. GPS hold function](#1-gps-hold-function)
-* [2. Flight to waypoints](#2-flight-to-waypoints)
+   * [0. How it works?](#0-how-it-works)
+   * [1. GPS hold function](#1-gps-hold-function)
+      * [1.1 Чтение GPS](#11-Чтение-gps)
 
 -----------
 
