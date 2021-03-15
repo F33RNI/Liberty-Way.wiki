@@ -121,7 +121,40 @@ Short video about AMLS
 (click on picture to see the video).
 [![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-11%20(8).png)](https://www.youtube.com/watch?v=6qjS-iq6a3k&ab_channel=AMLSMosPolytech)
 
+#English
 -------
+# Autonomous Multirotor Landing System (AMLS)
+
+![Logo](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/logo_book.png "Logo")
+
+## The goal: Automatically land a drone on a platform in motion
+
+### AMLS Article
+In this Article we will describe AMLS project, namely, AMLS Optical stabilization, GPS holding, GPS following, Grapling system and Weather protection system. Plus we will make clear how it works and how it's done!
+
+### Our main GitHub repository:
+https://github.com/XxOinvizioNxX/Liberty-Way
+
+-----------
+
+## Table of contents
+   * [0. How it works?](#0-how-it-works)
+   * [1. GPS hold and Flight to waypoints functions](#1-gps-hold-and-flight-to-waypoints-functions)
+      * [1.1. Serial reading](#11-serial-reading)
+      * [1.2. UBlox GPS parsing](#12-ublox-gps-parsing)
+      * [1.3. Set current waypoint](#13-set-current-waypoint)
+      * [1.4. Waypoint edition (To fly to waypoints)](#14-waypoint-edit-to-fly-to-waypoints)
+      * [1.5. Waypoint stabilization](#15-waypoint-stabilization)
+   * [2. GPS following](#2-gps-following)
+   * [3. Compass](#3-compass)
+   * [4. Altitude stabilization (barometer)](#4-altitude-stabilization-barometer)
+   * [5. Optical stabilization](#5-optical-stabilization)
+   * [6. Eitude AMLS Platform](#6-eitude-amls-platform)
+      * [6.1. Grabbing system](#61-grabbing-system)
+      * [6.2. Weather protection system](#62-weather-protection-system)
+      * [6.3. Platform spedometer 
+      * [6.4. Platform light sensor 
+-----------
 
 ## 0. How it works
 The AMLS system consists of two parts:
@@ -538,3 +571,59 @@ For light detection, 6 LEDs are used as light sensors. This is necessary to adju
 
 
 #Русский язык 
+
+-----------
+### 6.3. Platform spedometer 
+
+На платформе, на мягкой подложке под прозрачной крышкой (от ветра) стоит MPU6050. С него берётся ускорение за маленькие промежутки времени, перемножаются, получая моментальную скорость. Которая постоянно прибавляется к предыдущей сумме.
+
+![Screenshot](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/mpu6050_gyro.png "Screenshot")
+
+```cpp
+void speed_handler(void) {
+	gyro_signalen();
+
+	// Filter accelerations
+	acc_x_filtered = (float)acc_x_filtered * ACC_FILTER_KOEFF + (float)acc_x * (1.0 - ACC_FILTER_KOEFF);
+
+	speed = acc_x_filtered;
+	// Convert acceleration to G
+	speed /= 4096.0;
+	// Convert to m/s^2
+	speed *= 9.81;	
+	// Multiply by dt to get instant speed in m/ms
+	speed *= (millis() - speed_loop_timer);
+
+	// Reset timer
+	speed_loop_timer = millis();
+
+	// Convert to m/s
+	speed /= 1000.0;						
+	// Convert to km/h
+	speed *= 3.6;						
+	
+	// Accumulate instatnt speed
+	speed_accumulator += speed;
+
+	if (!in_move_flag) {
+		// If the platform is not moving, reset the speed
+		speed_accumulator = speed_accumulator * SPEED_ZEROING_FACTOR;
+	}
+}
+```
+На видео, внутри серого круга нижний правый параметр (SPD) - скорость в км/ч
+ (Ckickable)
+[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-15%20(3).png)](https://www.youtube.com/watch?v=potXGTyWFds&ab_channel=AMLSMosPolytech)
+
+Из-за погрешности скорость может не "вернуться" в 0, поэтому, требуется измерять вибрации, и, если это значение будет меньше порога, считается, что платформа стоит и скорость падает.
+Установлен фильтр Калмана по ускорению
+результат = предыдущий результат * K + новое значение * (1 - K)
+И ещё LPF на ~43Гц (чтобы убрать вибрации от дрона и подшипников колёс)
+
+### 6.4. Platform light sensor 
+Для детектирования света используются 6 светодиодов, как датчики света. Это нужно чтобы регулировать выдержку камеры и включать дополнительную подсветку, если требуется. (Под прямым солнцем видно отлично без подсветки)
+
+![Screenshot](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/light_sensors.png "Screenshot")
+
+ (Ckickable)
+[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-15%20(2).png)](https://www.youtube.com/watch?v=xQeiA945aRA&ab_channel=AMLSMosPolytech)
