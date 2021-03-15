@@ -20,6 +20,7 @@ https://github.com/XxOinvizioNxX/Liberty-Way
       * [1.3. Set current waypoint](#13-set-current-waypoint)
       * [1.4. Waypoint edition (To fly to waypoints)](#14-waypoint-edit-to-fly-to-waypoints)
       * [1.5. Waypoint stabilization](#15-waypoint-stabilization)
+   * [2. Altitude stabilization (barometer)](#0-altitude-stabilization-barometer)
 
 -----------
 
@@ -291,3 +292,14 @@ if (waypoint_set == 1) {
 }
 
 ```
+
+2. Altitude stabilization (barometer)
+До момента оптической стабилизации (во время GPS стабилизации), наш модуль Liberty-Link будет иметь возможность поддержания высоты при помощи барометра.
+
+На платформе, так же, как и в Liberty-Link будут установлены следующие барометры MS5611
+
+![MS5611](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/ms5611_barometer.png "MS5611") 
+
+Согласно документации, разрешение по высоте составляет 10см. Алгоритм будет брать значения давления и, пропуская его через ПИД-регулятор, стабилизировать высоту дрона, изменяя Throttle (3-ий канал).
+
+Во время полёта по waypoint setpoint давления будет уменьшаться, для повышения высоты (лететь по прямой безопаснее на большой высоте, чтобы ни во что не врезаться). А во время стабилизации по GPS (когда дрон находится уже близко к платформе), дрону будет задан setpoint по давлению такой, чтобы соответствовать ~1.5-2м высоты над платформой. 
