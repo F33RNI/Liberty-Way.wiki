@@ -54,7 +54,6 @@ https://github.com/XxOinvizioNxX/Liberty-Way
 
 Чтение данных с модуля в буфер выглядит так:
 
-
 ```cpp
 // Read data from the GPS module
 while (GPS_serial.available() && new_line_found == 0) {
@@ -80,6 +79,8 @@ while (GPS_serial.available() && new_line_found == 0) {
 }
 ```
 
+После, из заполненного буфера вычисляются широта, долгота, тип корректировки (2D, 3D) и количество спутников.
+Парсинг GPS данных протокола UBlox выглядит так:
 
 ```cpp
 // If the software has detected a new NMEA line it will check if it's a valid line that can be used
@@ -176,6 +177,90 @@ if (new_line_found == 1) {
 	if (incomming_message[4] == 'S' && incomming_message[5] == 'A')
 		fix_type = (int)incomming_message[9] - 48;
 
+}
+```
+
+l_lat_gps_float_adjust
+l_lon_gps_float_adjust
+
+l_lat_waypoint = l_lat_gps;           //Remember the current latitude as GPS hold waypoint.
+l_lon_waypoint = l_lon_gps;           //Remember the current longitude as GPS hold waypoint.
+
+```cpp
+if (waypoint_set == 1) {                           
+	//If the waypoints are stored
+	
+	// Adjust l_lat_waypoint
+	if (l_lat_gps_float_adjust > 1) {
+		l_lat_waypoint++;
+		l_lat_gps_float_adjust--;
+	}
+	if (l_lat_gps_float_adjust < -1) {
+		l_lat_waypoint--;
+		l_lat_gps_float_adjust++;
+	}
+
+	// Adjust l_lon_waypoint
+	if (l_lon_gps_float_adjust > 1) {
+		l_lon_waypoint++;
+		l_lon_gps_float_adjust--;
+	}
+	if (l_lon_gps_float_adjust < -1) {
+		l_lon_waypoint--;
+		l_lon_gps_float_adjust++;
+	}
+
+	// Calculate the latitude error between waypoint and actual position
+	gps_lon_error = l_lon_waypoint - l_lon_gps;
+	// Calculate the longitude error between waypoint and actual position
+	gps_lat_error = l_lat_gps - l_lat_waypoint;
+
+	// Subtract the current memory position to make room for the new value
+	gps_lat_total_avarage -= gps_lat_rotating_mem[gps_rotating_mem_location];
+	// Calculate the new change between the actual pressure and the previous measurement
+	gps_lat_rotating_mem[gps_rotating_mem_location] = gps_lat_error - gps_lat_error_previous;
+	// Add the new value to the long term avarage value
+	gps_lat_total_avarage += gps_lat_rotating_mem[gps_rotating_mem_location];
+
+	// Subtract the current memory position to make room for the new value
+	gps_lon_total_avarage -= gps_lon_rotating_mem[gps_rotating_mem_location];
+	// Calculate the new change between the actual pressure and the previous measurement
+	gps_lon_rotating_mem[gps_rotating_mem_location] = gps_lon_error - gps_lon_error_previous;
+	// Add the new value to the long term avarage value
+	gps_lon_total_avarage += gps_lon_rotating_mem[gps_rotating_mem_location];
+	
+	// Increase the rotating memory location
+	gps_rotating_mem_location++;
+	if (gps_rotating_mem_location == 35)
+		// Start at 0 when the memory location 35 is reached
+		gps_rotating_mem_location = 0;
+
+	// Remember the error for the next loop
+	gps_lat_error_previous = gps_lat_error;
+	gps_lon_error_previous = gps_lon_error;
+
+	//Calculate the GPS pitch and roll correction as if the nose of the multicopter is facing north.
+	//The Proportional part = (float)gps_lat_error * gps_p_gain.
+	//The Derivative part = (float)gps_lat_total_avarage * gps_d_gain.
+	gps_pitch_adjust_north = (float)gps_lat_error * gps_p_gain + (float)gps_lat_total_avarage * gps_d_gain;
+	gps_roll_adjust_north = (float)gps_lon_error * gps_p_gain + (float)gps_lon_total_avarage * gps_d_gain;
+
+	if (!latitude_north)
+		// Invert the pitch adjustmet because the quadcopter is flying south of the equator
+		gps_pitch_adjust_north *= -1;
+	if (!longiude_east)
+		// Invert the roll adjustmet because the quadcopter is flying west of the prime meridian
+		gps_roll_adjust_north *= -1;
+
+	//Because the correction is calculated as if the nose was facing north, we need to convert it for the current heading.
+	gps_roll_adjust = ((float)gps_roll_adjust_north * cos(angle_yaw * 0.017453)) + ((float)gps_pitch_adjust_north * cos((angle_yaw - 90) * 0.017453));
+	gps_pitch_adjust = ((float)gps_pitch_adjust_north * cos(angle_yaw * 0.017453)) + ((float)gps_roll_adjust_north * cos((angle_yaw + 90) * 0.017453));
+
+	//Limit the maximum correction to 300. This way we still have full controll with the pitch and roll stick on the transmitter.
+	if (gps_roll_adjust > 300) gps_roll_adjust = 300;
+	if (gps_roll_adjust < -300) gps_roll_adjust = -300;
+	if (gps_pitch_adjust > 300) gps_pitch_adjust = 300;
+	if (gps_pitch_adjust < -300) gps_pitch_adjust = -300;
 }
 
 ```
