@@ -293,7 +293,7 @@ if (waypoint_set == 1) {
 
 ```
 
-2. Altitude stabilization (barometer)
+## 2. Altitude stabilization (barometer)
 До момента оптической стабилизации (во время GPS стабилизации), наш модуль Liberty-Link будет иметь возможность поддержания высоты при помощи барометра.
 
 На платформе, так же, как и в Liberty-Link будут установлены следующие барометры MS5611
