@@ -445,6 +445,11 @@ During the flight along the waypoint setpoint, the pressure will decrease in ord
 
 -----------
 
+## 5. Optical stabilization
+Про оптическую стабилизацию
+
+-----------
+
 ## 6. Eitude AMLS Platform
 
 ### 6.1. Grabbing system
@@ -464,6 +469,52 @@ The AMLS roof mechanism is a scissor mechanism covered with a tarpaulin, which a
 ![Screenshot](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/Picture1.png "Screenshot")
 
 -----------
+### 6.3. Platform spedometer 
+
+На платформе, на мягкой подложке под прозрачной крышкой (от ветра) стоит MPU6050. Я беру с него ускорение за маленькие промежутки времени, перемножаю, получая моментальную скорость. Которая постоянно прибавляется к предыдущей сумме.
+На видео, внутри серого круга нижний правый параметр (SPD) - скорость в км/ч
+
+```cpp
+void speed_handler(void) {
+	gyro_signalen();
+
+	// Filter accelerations
+	acc_x_filtered = (float)acc_x_filtered * ACC_FILTER_KOEFF + (float)acc_x * (1.0 - ACC_FILTER_KOEFF);
+
+	speed = acc_x_filtered;
+	// Convert acceleration to G
+	speed /= 4096.0;
+	// Convert to m/s^2
+	speed *= 9.81;	
+	// Multiply by dt to get instant speed in m/ms
+	speed *= (millis() - speed_loop_timer);
+
+	// Reset timer
+	speed_loop_timer = millis();
+
+	// Convert to m/s
+	speed /= 1000.0;						
+	// Convert to km/h
+	speed *= 3.6;						
+	
+	// Accumulate instatnt speed
+	speed_accumulator += speed;
+
+	if (!in_move_flag) {
+		// If the platform is not moving, reset the speed
+		speed_accumulator = speed_accumulator * SPEED_ZEROING_FACTOR;
+	}
+}
+```
+Да, естественно, из-за погрешности скорость может не "вернуться" в 0, поэтому, я ещё и вибрации измеряю, и, если они меньше порога, считаю что платформа стоит и постепенно обнуляю скорость.
+Стоит фильтр Калмана по ускорению
+результат = предыдущийрезультат * K + новоезначение * (1 - K)
+И ещё LPF на ~43Гц (чтобы убрать вибрации от дрона и подшипников колёс)
+
+### 6.4. Platform light sensor 
+используются 6 светодиодов, как датчики света ). Нужно оно чтобы регулировать выдержку камеры и включать дополнительную подсветку, если требуется. (Под прямым солнцем видно отлично без подсветки)
+
+РУССКИЙ 
 ### 6.3. Platform spedometer 
 
 На платформе, на мягкой подложке под прозрачной крышкой (от ветра) стоит MPU6050. Я беру с него ускорение за маленькие промежутки времени, перемножаю, получая моментальную скорость. Которая постоянно прибавляется к предыдущей сумме.
