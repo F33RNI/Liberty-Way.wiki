@@ -472,6 +472,7 @@ The AMLS roof mechanism is a scissor mechanism covered with a tarpaulin, which a
 ### 6.3. Platform spedometer 
 
 На платформе, на мягкой подложке под прозрачной крышкой (от ветра) стоит MPU6050. С него берётся ускорение за маленькие промежутки времени, перемножаются, получая моментальную скорость. Которая постоянно прибавляется к предыдущей сумме.
+On the platform, on a soft substrate under a transparent cover (windproof), the MPU6050 is installed. Acceleration is taken from it in small periods of time, multiplied, getting instantaneous speed. Which is constantly added to the previous amount.
 
 ![Screenshot](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/mpu6050_gyro.png "Screenshot")
 
@@ -507,20 +508,33 @@ void speed_handler(void) {
 	}
 }
 ```
+In the video, inside the gray circle, the lower right parameter (SPD) is the speed in km / h
 На видео, внутри серого круга нижний правый параметр (SPD) - скорость в км/ч
  (Ckickable)
 [![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-15%20(3).png)](https://www.youtube.com/watch?v=potXGTyWFds&ab_channel=AMLSMosPolytech)
 
+Due to the error, the speed may not "return" to 0, therefore, it is required to measure vibrations, and if this value is less than the threshold, it is considered that the platform is standing and the speed decreases.
+
 Из-за погрешности скорость может не "вернуться" в 0, поэтому, требуется измерять вибрации, и, если это значение будет меньше порога, считается, что платформа стоит и скорость падает.
+
+Acceleration Kalman filter was installed
+result = previous result * K + new value * (1 - K)
+And also LPF at ~ 43Hz (to remove vibrations from the drone and wheel bearings)
 
 Установлен фильтр Калмана по ускорению
 результат = предыдущий результат * K + новое значение * (1 - K)
 И ещё LPF на ~43Гц (чтобы убрать вибрации от дрона и подшипников колёс)
 
 ### 6.4. Platform light sensor 
+For light detection, 6 LEDs are used as light sensors. This is necessary to adjust the camera shutter speed and turn on additional illumination, if required. (Under the direct sun, you can see perfectly without backlighting)
+
 Для детектирования света используются 6 светодиодов, как датчики света. Это нужно чтобы регулировать выдержку камеры и включать дополнительную подсветку, если требуется. (Под прямым солнцем видно отлично без подсветки)
 
 ![Screenshot](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/light_sensors.png "Screenshot")
 
  (Ckickable)
 [![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-15%20(2).png)](https://www.youtube.com/watch?v=xQeiA945aRA&ab_channel=AMLSMosPolytech)
+
+
+
+#Русский язык 
