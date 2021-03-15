@@ -23,6 +23,9 @@ https://github.com/XxOinvizioNxX/Liberty-Way
    * [2. GPS following](#2-gps-following)
    * [3. Compass](#3-compass)
    * [4. Altitude stabilization (barometer)](#4-altitude-stabilization-barometer)
+   * [5. Optical stabilization](#5-optical-stabilization)
+   * [6. Grabbing system](#6-grabbing-system)
+   * [7. Weather protection system](#7-weather-protection-system)
 
 -----------
 
@@ -346,3 +349,30 @@ else if (actual_compass_heading >= 360) actual_compass_heading -= 360;
 Согласно документации, разрешение по высоте составляет 10см. Алгоритм будет брать значения давления и, пропуская его через ПИД-регулятор, стабилизировать высоту дрона, изменяя Throttle (3-ий канал).
 
 Во время полёта по waypoint setpoint давления будет уменьшаться, для повышения высоты (лететь по прямой безопаснее на большой высоте, чтобы ни во что не врезаться). А во время стабилизации по GPS (когда дрон находится уже близко к платформе), дрону будет задан setpoint по давлению такой, чтобы соответствовать ~1.5-2м высоты над платформой. 
+
+-----------
+
+## 5. Optical stabilization
+Про оптическую стабилизацию
+
+-----------
+
+## 6. Grabbing system
+As you may know it doesn't matter how good is our stabilization but without grabbing system drone will crush eventually. In this regard we developed a 3D model of a grabbing system with 4 grips with hook in the end of each one this will allow to slowly grab the drone while it lands and hold it in place after landing.
+
+![Screenshot](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2020-11-17_14-09-25.png "Screenshot")
+
+![Screenshot](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2020-11-17_14-11-52.png "Screenshot")
+
+-----------
+
+## 7. Weather protection system
+
+As for the weather protection we developed a 3D model to create a roof that will protect the drone from weather conditions while it is on the platform.
+The AMLS roof mechanism is a scissor mechanism covered with a tarpaulin, which are located on the edges of the platform and after a successful landing, the mechanisms on both sides of the platform will close and protect the drone from external influences. The roof structure itself makes it quite light and strong, and the scissor mechanism allows you to simply fold and unfold, moreover, the assembly of such a mechanism will be simple and reliable.
+
+![Screenshot](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/Picture3.png "Screenshot")
+
+![Screenshot](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/Picture1.png "Screenshot")
+
+-----------
