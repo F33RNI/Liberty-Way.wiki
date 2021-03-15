@@ -432,3 +432,78 @@ It is clear that the angle from the compass can also be used to maintain the yaw
 
 ------------
 
+## 4. Altitude stabilization (barometer)
+Before optical stabilization (during GPS stabilization), Our Liberty-Link module will be able to maintain altitude using a barometer.
+
+The platform, as well as the Liberty-Link, will have MS5611 barometers
+
+![MS5611](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/ms5611_barometer.png "MS5611") 
+
+According to the documentation, the height resolution is 10cm. The algorithm will take the pressure values and by passing it through the PID controller will stabilize the drone's altitude by changing the Throttle (3rd channel).
+
+During the flight along the waypoint setpoint, the pressure will decrease in order to increase the altitude (it is safer to fly in a straight line at a high altitude, so as not to crash into anything). And during GPS stabilization (when the drone is already close to the platform), the drone will be set to a pressure setpoint such that it corresponds to ~ 1.5-2m height above the platform.
+
+-----------
+
+## 6. Eitude AMLS Platform
+
+### 6.1. Grabbing system
+As you may know it doesn't matter how good is our stabilization but without grabbing system drone will crush eventually. In this regard we developed a 3D model of a grabbing system with 4 grips with hook in the end of each one this will allow to slowly grab the drone while it lands and hold it in place after landing.
+
+![Screenshot](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2020-11-17_14-09-25.png "Screenshot")
+
+![Screenshot](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2020-11-17_14-11-52.png "Screenshot")
+
+### 6.2. Weather protection system
+
+As for the weather protection we developed a 3D model to create a roof that will protect the drone from weather conditions while it is on the platform.
+The AMLS roof mechanism is a scissor mechanism covered with a tarpaulin, which are located on the edges of the platform and after a successful landing, the mechanisms on both sides of the platform will close and protect the drone from external influences. The roof structure itself makes it quite light and strong, and the scissor mechanism allows you to simply fold and unfold, moreover, the assembly of such a mechanism will be simple and reliable.
+
+![Screenshot](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/Picture3.png "Screenshot")
+
+![Screenshot](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/Picture1.png "Screenshot")
+
+-----------
+### 6.3. Platform spedometer 
+
+На платформе, на мягкой подложке под прозрачной крышкой (от ветра) стоит MPU6050. Я беру с него ускорение за маленькие промежутки времени, перемножаю, получая моментальную скорость. Которая постоянно прибавляется к предыдущей сумме.
+На видео, внутри серого круга нижний правый параметр (SPD) - скорость в км/ч
+```
+void speed_handler(void) {
+	gyro_signalen();
+
+	// Filter accelerations
+	acc_x_filtered = (float)acc_x_filtered * ACC_FILTER_KOEFF + (float)acc_x * (1.0 - ACC_FILTER_KOEFF);
+
+	speed = acc_x_filtered;
+	// Convert acceleration to G
+	speed /= 4096.0;
+	// Convert to m/s^2
+	speed *= 9.81;	
+	// Multiply by dt to get instant speed in m/ms
+	speed *= (millis() - speed_loop_timer);
+
+	// Reset timer
+	speed_loop_timer = millis();
+
+	// Convert to m/s
+	speed /= 1000.0;						
+	// Convert to km/h
+	speed *= 3.6;						
+	
+	// Accumulate instatnt speed
+	speed_accumulator += speed;
+
+	if (!in_move_flag) {
+		// If the platform is not moving, reset the speed
+		speed_accumulator = speed_accumulator * SPEED_ZEROING_FACTOR;
+	}
+}
+```
+Да, естественно, из-за погрешности скорость может не "вернуться" в 0, поэтому, я ещё и вибрации измеряю, и, если они меньше порога, считаю что платформа стоит и постепенно обнуляю скорость.
+Стоит фильтр Калмана по ускорению
+результат = предыдущийрезультат * K + новоезначение * (1 - K)
+И ещё LPF на ~43Гц (чтобы убрать вибрации от дрона и подшипников колёс)
+
+### 6.4. Platform light sensor 
+используются 6 светодиодов, как датчики света ). Нужно оно чтобы регулировать выдержку камеры и включать дополнительную подсветку, если требуется. (Под прямым солнцем видно отлично без подсветки)
