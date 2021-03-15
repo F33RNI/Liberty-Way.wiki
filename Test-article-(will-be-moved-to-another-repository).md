@@ -15,7 +15,11 @@ https://github.com/XxOinvizioNxX/Liberty-Way
 ## Table of contents
    * [0. How it works?](#0-how-it-works)
    * [1. GPS hold function](#1-gps-hold-function)
-      * [1.1 Чтение GPS](#11-serial-reading)
+      * [1.1. Serial reading](#11-serial-reading)
+      * [1.2. UBlox GPS parsing](#12-ublox-gps-parsing)
+      * [1.3. Set current waypoint](#13-set-current-waypoint)
+      * [1.4. Waypoint edition (To fly to waypoints)](#14-waypoint-edit-(to-fly-to-waypoints))
+      * [1.5. Waypoint stabilization](#15-waypoint-stabilization)
 
 -----------
 
@@ -197,7 +201,7 @@ l_lon_waypoint = l_lon_gps;
 
 После этого, начнётся вычисление ошибки в координатах и корректировка с помощью PD - регулятора. Для D - составляющей используется rotation memory
 
-### 1.4. Waypoint edition (To fly to waypoints)
+### 1.4. Waypoint edit (To fly to waypoints)
 Если просто задать новые `l_lat_waypoint` и `l_lon_wayoint`, находящиеся на большом удалении от дрона, он не сможет нормально прилететь и стабилизироваться на этих координатах. Для плавного изменения можно использовать переменные `l_lat_gps_float_adjust` и `l_lon_gps_float_adjust`. Это переменные типа `float`, изменяя которые, `l_lat_waypoint` и `l_lon_waypoint` будут плавно меняться.
 
 Например, если в основном цикле постоянно прибавлять некую величину к этим переменным
