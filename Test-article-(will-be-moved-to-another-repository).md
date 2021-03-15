@@ -20,7 +20,7 @@ https://github.com/XxOinvizioNxX/Liberty-Way
       * [1.3. Set current waypoint](#13-set-current-waypoint)
       * [1.4. Waypoint edition (To fly to waypoints)](#14-waypoint-edit-to-fly-to-waypoints)
       * [1.5. Waypoint stabilization](#15-waypoint-stabilization)
-   * [2. Altitude stabilization (barometer)](#0-altitude-stabilization-barometer)
+   * [2. Altitude stabilization (barometer)](#2-altitude-stabilization-barometer)
 
 -----------
 
