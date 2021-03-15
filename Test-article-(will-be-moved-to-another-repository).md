@@ -20,7 +20,7 @@ https://github.com/XxOinvizioNxX/Liberty-Way
 ## How it works
 Система состоит из двух частей:
 
-- Дрона
+
 ![Liberty-X](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/liberty-x_side_cutout_2_small.png "Liberty-X")
 
 - И платформы, или подвижной (на автомобиле), или статичной (на постамате)
