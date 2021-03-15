@@ -474,7 +474,7 @@ The AMLS roof mechanism is a scissor mechanism covered with a tarpaulin, which a
 На платформе, на мягкой подложке под прозрачной крышкой (от ветра) стоит MPU6050. Я беру с него ускорение за маленькие промежутки времени, перемножаю, получая моментальную скорость. Которая постоянно прибавляется к предыдущей сумме.
 На видео, внутри серого круга нижний правый параметр (SPD) - скорость в км/ч
 
-![Screenshot]( "Screenshot")
+![Screenshot](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/mpu6050_gyro.png "Screenshot")
 
 
 ```cpp
@@ -515,6 +515,8 @@ void speed_handler(void) {
 И ещё LPF на ~43Гц (чтобы убрать вибрации от дрона и подшипников колёс)
 
 ### 6.4. Platform light sensor 
-используются 6 светодиодов, как датчики света ). Нужно оно чтобы регулировать выдержку камеры и включать дополнительную подсветку, если требуется. (Под прямым солнцем видно отлично без подсветки) (Ckickable)
+используются 6 светодиодов, как датчики света ). Нужно оно чтобы регулировать выдержку камеры и включать дополнительную подсветку, если требуется. (Под прямым солнцем видно отлично без подсветки)
+![Screenshot](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/light_sensors.png "Screenshot")
 
+ (Ckickable)
 [![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-15%20(2).png)](https://www.youtube.com/watch?v=xQeiA945aRA&ab_channel=AMLSMosPolytech)
