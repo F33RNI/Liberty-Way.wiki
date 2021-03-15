@@ -13,8 +13,8 @@ https://github.com/XxOinvizioNxX/Liberty-Way
 -----------
 
 ## Table of contents
-* [0. How it works?](#how-it-works)
-* [1. Flight to waypoints](#flight-to-waypoints)
+* [0. How it works?](#0-how-it-works)
+* [1. Flight to waypoints](#1-flight-to-waypoints)
 
 -----------
 
@@ -43,4 +43,3 @@ https://github.com/XxOinvizioNxX/Liberty-Way
 -----------
 
 ## 1. Flight to waypoints
-Система состоит из двух частей:
