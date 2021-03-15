@@ -10,6 +10,11 @@ In this Article we will describe AMLS project, namely, AMLS Optical stabilizatio
 ### Our main GitHub repository:
 https://github.com/XxOinvizioNxX/Liberty-Way
 
+### Developers:
+- Pavel Neshumov: xxoinvizionxx@gmail.com
+- Andrey Kabalin: astik452@gmail.com
+- Vladislav Yasnetsky: vlad.yasn@gmail.com
+
 -----------
 
 ## Table of contents
@@ -352,7 +357,7 @@ According to the documentation, the height resolution is 10cm. The algorithm wil
 Altitude hold test (clickable):
 [![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/youtube_pressure_holding.png)](https://youtu.be/xmvcGeZzEfc)
 
-During the flight along the waypoint setpoint, the pressure will decrease in order to increase the altitude (it is safer to fly in a straight line at a high altitude, so as not to crash into anything). And during GPS stabilization (when the drone is already close to the platform), the drone will be set to a pressure setpoint such that it corresponds to ~ 1.5-2m height above the platform.
+During the flight along the waypoint, the setpoint of the pressure will decrease in order to increase the altitude (it is safer to fly in a straight line at a high altitude, so as not to crash into anything). And during GPS stabilization (when the drone is already close to the platform), the drone will be set to a pressure setpoint such that it corresponds to ~ 1.5-2m height above the platform.
 
 -----------
 
