@@ -10,6 +10,11 @@
 ### Основной репозиторий проекта на GitHub:
 https://github.com/XxOinvizioNxX/Liberty-Way
 
+### Разработчики:
+- Павел Нешумов: xxoinvizionxx@gmail.com
+- Андрей Кабалин: astik452@gmail.com
+- Владислав Яснецкий: vlad.yasn@gmail.com
+
 -----------
 
 ## Оглавление
@@ -352,7 +357,7 @@ else if (actual_compass_heading >= 360) actual_compass_heading -= 360;
 Видео работы алгоритма удержания высоты по барометру (кликабельно):
 [![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/youtube_pressure_holding.png)](https://youtu.be/xmvcGeZzEfc)
 
-Во время полёта по waypoint setpoint давления будет уменьшаться, для повышения высоты (лететь по прямой безопаснее на большой высоте, чтобы ни во что не врезаться). А во время стабилизации по GPS (когда дрон находится уже близко к платформе), дрону будет задан setpoint по давлению такой, чтобы соответствовать ~1.5-2м высоты над платформой. 
+Во время полёта по точкам, setpoint давления будет уменьшаться, для повышения высоты (лететь по прямой безопаснее на большой высоте, чтобы ни во что не врезаться). А во время стабилизации по GPS (когда дрон находится уже близко к платформе), дрону будет задан setpoint по давлению такой, чтобы соответствовать ~1.5-2м высоты над платформой. 
 
 -----------
 
@@ -363,7 +368,7 @@ else if (actual_compass_heading >= 360) actual_compass_heading -= 360;
 
 ## 6. Eitude AMLS Platform
 ### 6.1. Grabbing system
-As you may know it doesn't matter how good is our stabilization but without grabbing system drone will crush eventually. In this regard we developed a 3D model of a grabbing system with 4 grips with hook in the end of each one this will allow to slowly grab the drone while it lands and hold it in place after landing.
+Но ведь логично, что в реальности, без системы захватов невозможно посадить дрон, не повредив никого. Пока что, у нас есть прототип в виде 3Д модели. Для реализации захвата дрона будут изготовлены 4 длинных захвата с крючками на концах и по мере посадки коптера на платформу, шасси будут захватываться этими 4-мя крючками и удерживаться по мере снижения и после него
 
 ![Screenshot](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2020-11-17_14-09-25.png "Screenshot")
 
@@ -371,8 +376,7 @@ As you may know it doesn't matter how good is our stabilization but without grab
 
 ### 6.2. Weather protection system
 
-As for the weather protection we developed a 3D model to create a roof that will protect the drone from weather conditions while it is on the platform.
-The AMLS roof mechanism is a scissor mechanism covered with a tarpaulin, which are located on the edges of the platform and after a successful landing, the mechanisms on both sides of the platform will close and protect the drone from external influences. The roof structure itself makes it quite light and strong, and the scissor mechanism allows you to simply fold and unfold, moreover, the assembly of such a mechanism will be simple and reliable.
+Для защиты от неблагоприятных погодных условий, мы разработали механизм крыши - ножничные механизмы, обтянутые брезентом, которые находятся на краях платформы и после успешной посадки механизмы с обеих сторон платформы будут закрываться и защищать дрон от внешнего воздействия, Сама конструкция крыши делает её достаточно лёгкой и прочной, а ножничный механизм позволяет просто складывается и раскладывается при этом сборка такого механизма будет простой и надежной
 
 ![Screenshot](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/Picture3.png "Screenshot")
 
