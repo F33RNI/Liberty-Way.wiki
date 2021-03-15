@@ -509,7 +509,7 @@ void speed_handler(void) {
 ```
 На видео, внутри серого круга нижний правый параметр (SPD) - скорость в км/ч
  (Ckickable)
-[![Watch the video](https://www.youtube.com/watch?v=potXGTyWFds&ab_channel=AMLSMosPolytech)](https://www.youtube.com/watch?v=potXGTyWFds&ab_channel=AMLSMosPolytech)
+[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-15%20(3).png)](https://www.youtube.com/watch?v=potXGTyWFds&ab_channel=AMLSMosPolytech)
 
 Из-за погрешности скорость может не "вернуться" в 0, поэтому, требуется измерять вибрации, и, если это значение будет меньше порога, считается, что платформа стоит и скорость падает.
 
