@@ -20,7 +20,8 @@ https://github.com/XxOinvizioNxX/Liberty-Way
       * [1.3. Set current waypoint](#13-set-current-waypoint)
       * [1.4. Waypoint edition (To fly to waypoints)](#14-waypoint-edit-to-fly-to-waypoints)
       * [1.5. Waypoint stabilization](#15-waypoint-stabilization)
-   * [2. Altitude stabilization (barometer)](#2-altitude-stabilization-barometer)
+   * [2. Compass](#2-compass)
+   * [3. Altitude stabilization (barometer)](#3-altitude-stabilization-barometer)
 
 -----------
 
@@ -293,7 +294,36 @@ if (waypoint_set == 1) {
 
 ```
 
-## 2. Altitude stabilization (barometer)
+-----------
+
+## 2. Compass
+До момента оптической стабилизации (во время GPS стабилизации), для вычисления вектора корректировки по GPS требуется знать точный угол по компасу. Для этого используется встроенный в GPS модуль компас.
+
+Т.к. во время полёта меняются углы крена и тангажа, требуется корректировать значения с компаса.
+В общем плане, вычисления угла с компса выглядит так:
+
+```cpp
+// The compass values change when the roll and pitch angle of the quadcopter changes. That's the reason that the x and y values need to calculated for a virtual horizontal position
+// The 0.0174533 value is phi/180 as the functions are in radians in stead of degrees
+compass_x_horizontal = (float)compass_x * cos(angle_pitch * -0.0174533) + (float)compass_y * sin(angle_roll * 0.0174533) * sin(angle_pitch * -0.0174533) - (float)compass_z * cos(angle_roll * 0.0174533) * sin(angle_pitch * -0.0174533);
+compass_y_horizontal = (float)compass_y * cos(angle_roll * 0.0174533) + (float)compass_z * sin(angle_roll * 0.0174533);
+
+// Now that the horizontal values are known the heading can be calculated. With the following lines of code the heading is calculated in degrees.
+// Please note that the atan2 uses radians in stead of degrees. That is why the 180/3.14 is used.
+if (compass_y_horizontal < 0)actual_compass_heading = 180 + (180 + ((atan2(compass_y_horizontal, compass_x_horizontal)) * (180 / 3.14)));
+else actual_compass_heading = (atan2(compass_y_horizontal, compass_x_horizontal)) * (180 / 3.14);
+
+// Add the declination to the magnetic compass heading to get the geographic north
+actual_compass_heading += declination;
+// If the compass heading becomes smaller then 0, 360 is added to keep it in the 0 till 360 degrees range
+if (actual_compass_heading < 0) actual_compass_heading += 360;
+// If the compass heading becomes larger then 360, 360 is subtracted to keep it in the 0 till 360 degrees range
+else if (actual_compass_heading >= 360) actual_compass_heading -= 360;
+```
+
+-----------
+
+## 3. Altitude stabilization (barometer)
 До момента оптической стабилизации (во время GPS стабилизации), наш модуль Liberty-Link будет иметь возможность поддержания высоты при помощи барометра.
 
 На платформе, так же, как и в Liberty-Link будут установлены следующие барометры MS5611
