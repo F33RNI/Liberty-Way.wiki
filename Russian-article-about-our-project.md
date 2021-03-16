@@ -435,7 +435,72 @@ Liberty-Way подключается к модулю Liberty-Link, устано�
 - **Check byte** - XOR чек-сумма
 - **Data suffix** - уникальная пара ASCII символов, чтобы обозначить конец пакета
 
-Вероятно, в дальнейшем, будут добавлены и другие данные, как минимум, для работы с GPS. Следите за обновлениями в нашем репозитории
+На стороне дрона (модуля Liberty-Link), чтение данных происходит следующим образом:
+```cpp
+while (Telemetry_serial.available()) {
+	tdc_receive_buffer[tdc_receive_buffer_counter] = Telemetry_serial.read();
+	if (tdc_receive_byte_previous == 'L' && tdc_receive_buffer[tdc_receive_buffer_counter] == 'X') {
+		tdc_receive_buffer_counter = 0;
+		if (tdc_receive_start_detect >= 2) {
+			tdc_check_byte = 0;
+			for (tdc_temp_byte = 0; tdc_temp_byte <= 8; tdc_temp_byte++)
+				tdc_check_byte ^= tdc_receive_buffer[tdc_temp_byte];
+			if (tdc_check_byte == tdc_receive_buffer[9]) {
+				direct_roll_control = (uint32_t)tdc_receive_buffer[1] | (uint32_t)tdc_receive_buffer[0] << 8;
+				direct_pitch_control = (uint32_t)tdc_receive_buffer[3] | (uint32_t)tdc_receive_buffer[2] << 8;
+				direct_yaw_control = (uint32_t)tdc_receive_buffer[5] | (uint32_t)tdc_receive_buffer[4] << 8;
+				direct_throttle_control = (uint32_t)tdc_receive_buffer[7] | (uint32_t)tdc_receive_buffer[6] << 8;
+				direct_service_info = (uint32_t)tdc_receive_buffer[8];
+
+				if (direct_roll_control > 1100 && direct_roll_control < 1900 &&
+					direct_pitch_control > 1100 && direct_pitch_control < 1900 &&
+					direct_yaw_control > 1100 && direct_yaw_control < 1900 &&
+					direct_throttle_control > 1100 && direct_throttle_control < 1900 &&
+					/*flight_mode == 2 &&*/ channel_7 > 1500) {
+					tdc_timer = millis();
+					tdc_working = 1;
+				}
+				else
+					tdc_working = 0;
+			}
+			else {
+				direct_roll_control = 1500;
+				direct_pitch_control = 1500;
+				tdc_working = 0;
+			}
+		} else
+			tdc_receive_start_detect++;
+	}
+	else {
+		tdc_receive_byte_previous = tdc_receive_buffer[tdc_receive_buffer_counter];
+		tdc_receive_buffer_counter++;
+		if (tdc_receive_buffer_counter > 11)tdc_receive_buffer_counter = 0;
+	}
+}
+if (millis() - tdc_timer >= 500) {
+	tdc_working = 0;
+}
+if (tdc_working && direct_service_info == 2 && !return_to_home_step)
+	return_to_home_step = 3;
+if (!tdc_working)
+	return_to_home_step = 0;
+if (!tdc_working || direct_service_info < 1) {
+	direct_roll_control = 1500;
+	direct_pitch_control = 1500;
+	direct_yaw_control = 1500;
+	direct_throttle_control = 1500;
+}
+```
+В результате, имеются 4 переменные:
+```
+direct_roll_control
+direct_pitch_control
+direct_yaw_control
+direct_throttle_control
+```
+
+Которые напрямую прибавляются к данным, поступающим с пульта управления.
+Вероятно, в дальнейшем, будут добавлены и другие данные, как минимум, для работы с GPS. Следите за обновлениями в нашем репозитории.
 
 ### 5.7. Camera gimbal
 Для эксплуатации нашей системы в реальных условиях, требуется минимизировать тряску камеры, чтобы не потерять метку на дроне. Для этого, была разработана 3Д-модель крепления подвеса от дрона к нашей платформе для стабилизации обычной веб камеры
