@@ -610,7 +610,7 @@ Exposure adjustment test and additional illumination (clickable):
 ## 7. Conclusion
 What do we have, there is a debugged prototype of optical stabilization, GPS holding, altitude stabilization via barometer, Different platforms prototypes and grat amount of 3D models eager to be implemented. The project to automatically land the drone on a moving platform is not yet complete.
 
-Follow the updates!
+Follow the updates:
 - On our repository GitHub: https://github.com/XxOinvizioNxX/Liberty-Way
 - On our YouTube channel: https://www.youtube.com/channel/UCqN12Jzy-1eJLkcA32R0jdg
 
