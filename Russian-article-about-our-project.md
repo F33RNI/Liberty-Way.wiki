@@ -618,4 +618,5 @@ void speed_handler(void) {
 - И на нашем YouTube-канале: https://www.youtube.com/channel/UCqN12Jzy-1eJLkcA32R0jdg
 
 В дальнейшем, мы планируем сделать ещё много нового и интересного! 
+
 Follow the white rabbit!
