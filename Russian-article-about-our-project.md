@@ -606,3 +606,8 @@ void speed_handler(void) {
 
 Тест регулировки выдержки и включения дополнительной подсветки (кликабельно):
 [![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/youtube_exposure_test.png)](https://youtu.be/iMORim6zxsg)
+
+-----------
+
+## 7. Conclusion
+PIZDETS NAHUI BLYAT
