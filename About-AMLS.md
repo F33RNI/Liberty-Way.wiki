@@ -1,4 +1,4 @@
-
+# THIS ARTICLE IS DEPRECATED
 ![Logo](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/logo_book.png "Logo")
 
 ### AMLS Article
