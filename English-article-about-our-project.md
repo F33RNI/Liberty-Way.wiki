@@ -608,4 +608,11 @@ Exposure adjustment test and additional illumination (clickable):
 -----------
 
 ## 7. Conclusion
-PIZDETS NAHUI BLYAT
+Despite the fact that the work is still in progress, without the necessary resources, working at home and remotely, we were able to develop a prototype of optical and GPS stabilization. And these are the most important and most difficult stages in the development of our system. But the project is not yet completed, which means that in the future
+we plan: to develop the AMLS project with the final result, which implies the installation of a landing platform on the roof of the car, the creation and testing of the universal Liverty_Link module, as well as the creation of a drone specially created for the task of delivering and landing on a moving car.
+We post the most interesting updates for our project on our YouTube channel https://www.youtube.com/channel/UCqN12Jzy-1eJLkcA32R0jdg/featured Subscribe!
+
+Bonus! A short video about our AMLS project.
+
+(click on picture to see the video).
+[! [Watch the video] (https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-11%20 (8) .png)] (https://www.youtube .com / watch? v = 6qjS-iq6a3k & ab_channel = AMLSMosPolytech)
