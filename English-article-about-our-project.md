@@ -32,7 +32,8 @@ https://github.com/XxOinvizioNxX/Liberty-Way
    * [6. Eitude AMLS Platform](#6-eitude-amls-platform)
       * [6.1. Grabbing system](#61-grabbing-system)
       * [6.2. Weather protection system](#62-weather-protection-system)
-
+      * [6.3. Platform speedometer](#63-platform-speedometer)
+      * [6.4. Platform light sensor](#64-platform-light-sensor)
 -----------
 
 ## 0. How it works
