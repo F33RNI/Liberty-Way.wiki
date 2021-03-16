@@ -364,8 +364,11 @@ else if (actual_compass_heading >= 360) actual_compass_heading -= 360;
 -----------
 
 ## 5. Optical stabilization
-Про оптическую стабилизацию
+### 5.1. So difficult and so important
+Оптическая стабилизация - самая важная и сложная часть нашего проекта. Только благодаря этим алгоритмам в наших условиях возможно достаточно точно удерживать дрон над платформой. Текущая версия алгоритма оптической стабилизации вместе с описанием для повторения, доступна в нашем основном репозитории на GitHub. В дальнейшем, к ней добавится и стабилизация по GPS.
 
+### 5.2. First steps
+Самым первым решением - было использовать 5 ARUco меток
 -----------
 
 ## 6. Eitude AMLS Platform
@@ -439,5 +442,8 @@ void speed_handler(void) {
 
 ![Light sensors](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/light_sensors.png "Light sensors")
 
-Тест регулировки выдержки и включения дополнительной подсветки:
+Тест определения уровня освещённости с помощью светодиодов (кликабельно)
+[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-15%20(2).png)](https://www.youtube.com/watch?v=xQeiA945aRA&ab_channel=AMLSMosPolytech)
+
+Тест регулировки выдержки и включения дополнительной подсветки (кликабельно):
 [![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/youtube_exposure_test.png)](https://youtu.be/iMORim6zxsg)
