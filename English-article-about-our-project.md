@@ -39,11 +39,11 @@ https://github.com/XxOinvizioNxX/Liberty-Way
 ## 0. How it works
 The AMLS system consists of two parts:
 
-- Drone.
+- Drone
 
 ![Liberty-X](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/liberty-x_side_cutout_2_small.png "Liberty-X")
 
-- And the platform either mobile (implemented on a vehicle), either stable (pick-up-point).
+- And the platform either mobile (implemented on a vehicle), either stable (pick-up-point)
 
 ![Platform](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/platform_side_transparent.png "Platform")
 
