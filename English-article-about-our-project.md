@@ -41,6 +41,7 @@ https://github.com/XxOinvizioNxX/Liberty-Way
       * [6.2. Weather protection system](#62-weather-protection-system)
       * [6.3. Platform speedometer](#63-platform-speedometer)
       * [6.4. Platform light sensor](#64-platform-light-sensor)
+   * [7. Conclusion](#7-conclusion)
 -----------
 
 ## 0. How it works
@@ -66,6 +67,9 @@ How the system operates:
 - When drone is approaching on needed height, Program enables grabbing system implemented on platform,those grips are used to catch and hold the drone while and after landing.
 - After landing is complite,platform starts maintenance work and in order to protect the drone frome external influence, program enables weather protection and closes the roof above landing area.
 - Landing accomplished!  
+
+Short video about our project (clickable):
+[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-11%20(8).png)](https://www.youtube.com/watch?v=6qjS-iq6a3k)
 
 ## 1. GPS hold and Flight to waypoints functions
 
