@@ -41,6 +41,7 @@ https://github.com/XxOinvizioNxX/Liberty-Way
       * [6.2. Крыша](#62-weather-protection-system)
       * [6.3. Спидометр](#63-platform-speedometer)
       * [6.4. Датчики уровня освещённости](#64-platform-light-sensor)
+   * [7. Заключение](#7-conclusion)
 
 -----------
 
@@ -67,6 +68,9 @@ https://github.com/XxOinvizioNxX/Liberty-Way
 - Как только снижение достигло нужного значения, подаётся команда на платформу для активации механических захватов, которые должны поймать дрон
 - После поимки дрона, происходит его обслуживание, разгрузка посылки и закрытие крыши над платформой (для защиты от неблагоприятных погодных условий)
 - На этом посадка завершена!  
+
+Короткое видео о нашем проекте (кликабельно):
+[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-11%20(8).png)](https://www.youtube.com/watch?v=6qjS-iq6a3k)
 
 -----------
 
