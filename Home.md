@@ -616,5 +616,4 @@ Follow the updates:
 
 In the future, we plan to do much more new and interesting stuff!
 
-Follow the white rabbit!
 ![Follow the white rabbit](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/follow_the_white_rabbit.png "Follow the white rabbit")
