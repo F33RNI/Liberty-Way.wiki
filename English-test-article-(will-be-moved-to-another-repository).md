@@ -211,12 +211,12 @@ l_lat_waypoint = l_lat_gps;
 l_lon_waypoint = l_lon_gps;
 ```
 
-After that, the calculation of the error in the coordinates will begin, correction works with help of PD - regulator. For D - component we use rotation memory
+After that, the calculation of the error in the coordinates will begin, correction works with help of PD - regulator. For D - component we use rotation memory.
 
 ### 1.4. Waypoint edit (To fly to waypoints)
 If you just set the new `l_lat_waypoint` and `l_lon_wayoint`, which are located at a great distance from the drone, the drone will not be able to fly normally and stabilize at these coordinates. For smooth adjustments `l_lat_gps_float_adjust` and `l_lon_gps_float_adjust` can be used. These are `float` variables, changing which will smoothly shifts `l_lat_waypoint` and `l_lon_waypoint`.
 
-For example, if in the main loop you will constantly add a certain value to these variables.
+For example, if in the main loop you will constantly add a certain value to these variables:
 ```cpp
 l_lat_gps_float_adjust += 0.0015;
 ```
@@ -367,28 +367,32 @@ During the flight along the waypoint, the setpoint of the pressure will decrease
 -----------
 
 ## 6. Eitude AMLS Platform
+Платформа - взаимосязанная система для посадки дрона. Управляться платформа планируется через Serial-интерфейс, с помощью G-Code команд:
+Текущий код платформы можно в репозитории Eitude на GitHub: https://github.com/XxOinvizioNxX/Eitude
 
 ### 6.1. Grabbing system
-As you may know it doesn't matter how good is our stabilization but without grabbing system drone will crush eventually. In this regard we developed a 3D model of a grabbing system with 4 grips with hook in the end of each one this will allow to slowly grab the drone while it lands and hold it in place after landing.
+Но ведь логично, что в реальности, без системы захватов невозможно посадить дрон, не повредив никого. Пока что, у нас есть прототип в виде 3Д модели. Для реализации захвата дрона будут изготовлены 4 длинных захвата с крючками на концах и по мере посадки коптера на платформу, шасси будут захватываться этими 4-мя крючками и удерживаться по мере снижения и после него.
 
 ![Screenshot](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2020-11-17_14-09-25.png "Screenshot")
 
 ![Screenshot](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2020-11-17_14-11-52.png "Screenshot")
 
 ### 6.2. Weather protection system
-
-As for the weather protection we developed a 3D model to create a roof that will protect the drone from weather conditions while it is on the platform.
-The AMLS roof mechanism is a scissor mechanism covered with a tarpaulin, which are located on the edges of the platform and after a successful landing, the mechanisms on both sides of the platform will close and protect the drone from external influences. The roof structure itself makes it quite light and strong, and the scissor mechanism allows you to simply fold and unfold, moreover, the assembly of such a mechanism will be simple and reliable.
+Для защиты от неблагоприятных погодных условий, мы разработали механизм крыши - ножничные механизмы, обтянутые брезентом, которые находятся на краях платформы и после успешной посадки механизмы с обеих сторон платформы будут закрываться и защищать дрон от внешнего воздействия, Сама конструкция крыши делает её достаточно лёгкой и прочной, а ножничный механизм позволяет просто складывается и раскладывается при этом сборка такого механизма будет простой и надежной.
 
 ![Screenshot](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/Picture3.png "Screenshot")
 
 ![Screenshot](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/Picture1.png "Screenshot")
 
------------
-### 6.3. Platform spedometer 
+### 6.3. Platform speedometer
+Для будущей посадки на быстро движущуюся платформу, очень полезно знать скорость её движения. На данный момент на платформе нет GPS модуля, или иных способов измерить абсолютную скорость. Поэтому, для временного решения этой проблемы, решено было вычислять скорость по ускорению, используя акселерометр. Для примера, MPU6050. IMU-модуль через мягкую подложку установлен на прототип платформы и прикрыт крышкой для защиты от ветра. Алгоритм стабилизации (Liberty-Way) посылает на платформу запрос `L1` для проверки скорости. В качестве ответа возвращается `S0 L<скорость в км/ч>`.
 
-На платформе, на мягкой подложке под прозрачной крышкой (от ветра) стоит MPU6050. Я беру с него ускорение за маленькие промежутки времени, перемножаю, получая моментальную скорость. Которая постоянно прибавляется к предыдущей сумме.
-На видео, внутри серого круга нижний правый параметр (SPD) - скорость в км/ч
+![MPU6050](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/mpu6050_gyro.png "MPU6050")
+
+Тест спидометра (внутри серого круга нижний правый параметр (SPD) - скорость в км/ч) (кликабельно):
+[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/youtube_speedometer_test.png)](https://youtu.be/yvCo6tYjdM0)
+
+Для вычисления скорости, берётся ускорение за маленькие промежутки времени, перемножается со временем, получая моментальную скорость. Которая постоянно прибавляется к предыдущей сумме:
 
 ```cpp
 void speed_handler(void) {
@@ -422,12 +426,16 @@ void speed_handler(void) {
 	}
 }
 ```
-Да, естественно, из-за погрешности скорость может не "вернуться" в 0, поэтому, я ещё и вибрации измеряю, и, если они меньше порога, считаю что платформа стоит и постепенно обнуляю скорость.
-Стоит фильтр Калмана по ускорению
-результат = предыдущийрезультат * K + новоезначение * (1 - K)
-И ещё LPF на ~43Гц (чтобы убрать вибрации от дрона и подшипников колёс)
+Несмотря на наличие различных филтров, из-за погрешности скорость может не "вернуться" в 0, поэтому, также производится замер вибраций, и, если они меньше порога, считается что платформа стоит и постепенно обнуляется скорость. 
 
-### 6.4. Platform light sensor 
-используются 6 светодиодов, как датчики света ). Нужно оно чтобы регулировать выдержку камеры и включать дополнительную подсветку, если требуется. (Под прямым солнцем видно отлично без подсветки)
+Полный код спидометра можно найти в репозитории Eitude на GitHub: https://github.com/XxOinvizioNxX/Eitude
 
-[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-11%20(3).png)](https://www.youtube.com/watch?v=xQeiA945aRA&ab_channel=AMLSMosPolytech)
+### 6.4. Platform light sensor
+Т.к. наша платформа должна работать в различных окружающих условиях, а оптическая стабилизация очень требовательна к видимости ARUco маркера, важно иметь автоматическую систему измерения выдержки камеры по уровню освещённости, а, при её нехватке, даже включать дополнительную подсветку. В долгосрочной перспективе в качестве датчиков света планируется использовать специализированные сенсоры, например, BH1750.
+
+В текущем варианте прототипа, используются 6 светодиодов в качестве датчика света и, встроенный в микроконтроллер, АЦП. Алгоритм стабилизации (Liberty-Way) посылает на платформу запрос `L0` для проверки уровня освещённости. В качестве ответа возвращается `S0 L<освещённость>`.
+
+![Light sensors](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/light_sensors.png "Light sensors")
+
+Тест регулировки выдержки и включения дополнительной подсветки:
+[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/youtube_exposure_test.png)](https://youtu.be/iMORim6zxsg)
