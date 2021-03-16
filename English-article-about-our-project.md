@@ -413,22 +413,22 @@ Full description, including all settings, startup, etc. you can find it in our G
 
 Video of static stabilization (clickable):
 
-**ВИДОС Static_stabilization_test.mp4**
+[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-16%20(1).png)](https://www.youtube.com/watch?v=adR38R27MEU&ab_channel=AMLSMosPolytech) 
 
 Liberty-Way can even stabilize a "thrown" drone (clickable):
 
 [![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-16.png)](https://www.youtube.com/watch?v=gAaGQSC-r2g&ab_channel=AMLSMosPolytech)
 
-Да, на видео есть небольшой баг с поворотом, в новом релизе он исправлен
+There is a small bug in the video with the rotation angle, in the new release it has been fixed
 
-И, конечно же, работа в движении (тестировалось ещё на beta_0.0.3)(кликабельно):
+And, of course, work in motion (tested for beta_0.0.3) (clickable):
 
-**ВИДОС Telemetry.mp4 из папки Stabilization_In_Move_Test/Garage_Backward**
+[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-16%20(2).png)](https://www.youtube.com/watch?v=8vB-8QIBoJU&ab_channel=AMLSMosPolytech) 
 
-Все основные настройки удобно вынесены в отельный JSON-файлы (settings, pid), что позволяет без пересборки приложения быстро менять нужные параметры. Фактически, для запуска приложения, достаточно скачать последний релиз, распаковать архив и запустить через соответствующий вашей ОС лаунчер.
+All basic settings are conveniently placed in separate JSON files (settings, pid), which allows you to quickly change the required parameters without rebuilding the application. In fact, to run the application, you just need to download the latest release, unpack the archive and run it through the launcher corresponding to your OS.
 
 ### 5.6. Communication with the drone
-Liberty-Way подключается к модулю Liberty-Link, установленному на дроне, и, корректирует его положение, управляя напрямую первыми четырьмя основными каналами пульта. За один цикл (каждый фрейм с камеры) на модуль отправляются 12 байт данных корректровки:
+The Liberty-Way connects to the Liberty-Link module installed on the drone and adjusts its position by directly controlling four main channels of the remote control. In one cycle (each frame from the camera), 12 bytes of correction data are sent to the module:
 ![Packet](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/Data_structure.png "Data packet")
 
 Bytes description:
@@ -440,7 +440,7 @@ Bytes description:
 - **Check byte** - XOR sum of all previous bytes that is compared via transmittion in order to verify the data
 - **Data suffix** - unique pair of ASCII symbols that is not represented in the packet in any form and that shows the end of the packet 
 
-На стороне дрона (модуля Liberty-Link), чтение данных происходит следующим образом:
+On the drone side (Liberty-Link module), data reading is as follows:
 ```cpp
 while (Telemetry_serial.available()) {
 	tdc_receive_buffer[tdc_receive_buffer_counter] = Telemetry_serial.read();
@@ -496,7 +496,7 @@ if (!tdc_working || direct_service_info < 1) {
 	direct_throttle_control = 1500;
 }
 ```
-В результате, имеются 4 переменные:
+As a result, there are 4 variables:
 ```
 direct_roll_control
 direct_pitch_control
@@ -504,33 +504,32 @@ direct_yaw_control
 direct_throttle_control
 ```
 
-Которые напрямую прибавляются к данным, поступающим с пульта управления.
-Вероятно, в дальнейшем, будут добавлены и другие данные, как минимум, для работы с GPS. Следите за обновлениями в нашем репозитории.
+Which are directly added to the data received from the control panel.
+Probably, in the future, other data will be added, at least for working with GPS. Stay tuned for updates in our repository.
 
 ### 5.7. Camera gimbal
-Для эксплуатации нашей системы в реальных условиях, требуется минимизировать тряску камеры, чтобы не потерять метку на дроне. Для этого, была разработана 3Д-модель крепления подвеса от дрона к нашей платформе для стабилизации обычной веб камеры
+To operate our system in real conditions, it is required to minimize camera shaking if we don't want to lose the tag on the drone. In this regard, a 3D model of attaching the gimbal from the drone to our platform was developed to stabilize a conventional webcam.
  
-Крепление для камеры:
+Camera mount:
 
  ![Camera mount](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/gimbal_camera_mount.png "Camera mount")
  
-Крепление провода (ферритового фильтра на проводе) камеры:
+Attaching the wire (ferrite filter on the wire) of the camera:
 
  ![Filter mount](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/gimbal_filter_mount.png "Filter mount")
  
-Крепление защёлок "крабиков" на подложку подвеса:
+Fastening the "crabs" latches on the suspension substrate:
 
  ![Plane mount](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/gimbal_plane_mount.png "Plane mount")
  
-Примерный вид сборки всего механизма подвеса:
+An approximate view of the assembly of the entire suspension mechanism:
 
  ![Assembly](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/gimbal_assembly.png "Assembly")
 
 -----------
 
 ## 6. Eitude AMLS Platform
-Платформа - взаимосязанная система для посадки дрона. Управляться платформа планируется через Serial-интерфейс, с помощью G-Code команд:
-Текущий код платформы можно в репозитории Eitude на GitHub: https://github.com/XxOinvizioNxX/Eitude
+The platform is an interconnected system for landing a drone. The platform is planned to be controlled via the Serial interface, using the G-Code commands: The current platform code can be found in the Eitude GitHub repository: https://github.com/XxOinvizioNxX/Eitude
 
 ### 6.1. Grabbing system
 As you may know it doesn't matter how good is our stabilization but without grabbing system drone will crush eventually. In this regard we developed a 3D model of a grabbing system with 4 grips with hook in the end of each one this will allow to slowly grab the drone while it lands and hold it in place after landing.
@@ -552,7 +551,7 @@ For landing on a quickly moving platform, it is very useful to know the speed of
 
 ![MPU6050](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/mpu6050_gyro.png "MPU6050")
 
-Тест спидометра (внутри серого круга нижний правый параметр (SPD) - скорость в км/ч) (Clickable):
+Speedometer test (inside the gray circle, lower right parameter (SPD) - speed in km / h) (Clickable):
 [![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/youtube_speedometer_test.png)](https://youtu.be/yvCo6tYjdM0)
 
 To calculate the speed, the acceleration is taken for short time periods, then multiplied with time, getting the instantaneous speed. Which is constantly added to the previous amount:
