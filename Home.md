@@ -21,6 +21,7 @@ https://github.com/XxOinvizioNxX/Liberty-Way
 
 ## Table of contents
    * [0. How it works?](#0-how-it-works)
+      * [0.1. Video about our project](#short-video-about-our-project-clickable)
    * [1. GPS hold and Flight to waypoints functions](#1-gps-hold-and-flight-to-waypoints-functions)
       * [1.1. Serial reading](#11-serial-reading)
       * [1.2. UBlox GPS parsing](#12-ublox-gps-parsing)
@@ -72,7 +73,7 @@ How the system operates:
 
 ![Drone meme 2](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/drone_meme_2.png "Drone meme 2")
 
-Short video about our project (clickable):
+### Short video about our project (clickable):
 [![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-11%20(8).png)](https://www.youtube.com/watch?v=6qjS-iq6a3k)
 
 ## 1. GPS hold and Flight to waypoints functions
