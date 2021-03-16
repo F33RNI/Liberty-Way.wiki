@@ -34,7 +34,7 @@ https://github.com/XxOinvizioNxX/Liberty-Way
       * [5.3. Inverse approach](#53-inverse-approach)
       * [5.4. Java edition](#54-java-edition)
       * [5.5. Liberty-Way](#55-liberty-way)
-      * [5.6. Cpmmunication with the drone](#56-communication-with-the-drone)
+      * [5.6. Communication with the drone](#56-communication-with-the-drone)
       * [5.7. Camera gimbal](#57-camera-gimbal)
    * [6. Eitude AMLS Platform](#6-eitude-amls-platform)
       * [6.1. Grabbing system](#61-grabbing-system)
