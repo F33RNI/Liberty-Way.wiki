@@ -21,6 +21,7 @@ https://github.com/XxOinvizioNxX/Liberty-Way
 
 ## Оглавление
    * [0. Как это работает?](#0-how-it-works)
+      * [0.1. Video about our project](#short-video-about-our-project-clickable)
    * [1. Удержание по GPS и полёт по точкам](#1-gps-hold-and-flight-to-waypoints-functions)
       * [1.1. Чтение данных из UART](#11-serial-reading)
       * [1.2. Парсинг протокола UBlox](#12-ublox-gps-parsing)
