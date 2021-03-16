@@ -29,6 +29,13 @@ https://github.com/XxOinvizioNxX/Liberty-Way
    * [3. Компас](#3-compass)
    * [4. Удержание высоты (барометр)](#4-altitude-stabilization-barometer)
    * [5. Оптическая стабилизация](#5-optical-stabilization)
+      * [5.1. Так сложно и так важно](#51-so-difficult-and-so-important)
+      * [5.2. Первые шаги](#52-first-steps)
+      * [5.3. Инверсия](#53-inverse-approach)
+      * [5.4. Версия на Java](#54-java-edition)
+      * [5.5. Liberty-Way](#55-liberty-way)
+      * [5.6. Связь с дроном](#56-communication-with-the-drone)
+      * [5.7. Подвес для камеры](#57-camera-gimbal)
    * [6. Платформа Eitude](#6-eitude-amls-platform)
       * [6.1. Система захватов](#61-grabbing-system)
       * [6.2. Крыша](#62-weather-protection-system)
@@ -416,7 +423,7 @@ Liberty-Way может даже стабилизировать "брошенны
 
 Все основные настройки удобно вынесены в отельный JSON-файлы (settings, pid), что позволяет без пересборки приложения быстро менять нужные параметры. Фактически, для запуска приложения, достаточно скачать последний релиз, распаковать архив и запустить через соответствующий вашей ОС лаунчер.
 
-### 5.6. Общение с дроном
+### 5.6. Communication with the drone
 Liberty-Way подключается к модулю Liberty-Link, установленному на дроне, и, корректирует его положение, управляя напрямую первыми четырьмя основными каналами пульта. За один цикл (каждый фрейм с камеры) на модуль отправляются 12 байт данных корректровки:
 ![Packet](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/Data_structure.png "Data packet")
 
@@ -430,20 +437,24 @@ Liberty-Way подключается к модулю Liberty-Link, устано�
 
 Вероятно, в дальнейшем, будут добавлены и другие данные, как минимум, для работы с GPS. Следите за обновлениями в нашем репозитории
 
-### 5.7. Стабилизатор камеры на платформе
+### 5.7. Camera gimbal
 Для эксплуатации нашей системы в реальных условиях, требуется минимизировать тряску камеры, чтобы не потерять метку на дроне. Для этого, была разработана 3Д-модель крепления подвеса от дрона к нашей платформе для стабилизации обычной веб камеры
-
+ 
 Крепление для камеры:
-![Camera mount](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/gimbal_camera_mount.png "Camera mount")
 
+ ![Camera mount](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/gimbal_camera_mount.png "Camera mount")
+ 
 Крепление провода (ферритового фильтра на проводе) камеры:
-![Filter mount](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/gimbal_filter_mount.png "Filter mount")
 
+ ![Filter mount](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/gimbal_filter_mount.png "Filter mount")
+ 
 Крепление защёлок "крабиков" на подложку подвеса:
-![Plane mount](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/gimbal_plane_mount.png "Plane mount")
 
+ ![Plane mount](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/gimbal_plane_mount.png "Plane mount")
+ 
 Примерный вид сборки всего механизма подвеса:
-![Assembly](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/gimbal_assembly.png "Assembly")
+
+ ![Assembly](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/gimbal_assembly.png "Assembly")
 
 -----------
 
