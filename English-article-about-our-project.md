@@ -438,5 +438,8 @@ void speed_handler(void) {
 
 ![Light sensors](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/light_sensors.png "Light sensors")
 
-Тест регулировки выдержки и включения дополнительной подсветки:
+Тест определения уровня освещённости с помощью светодиодов (кликабельно):
+[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-15%20(2).png)](https://www.youtube.com/watch?v=xQeiA945aRA&ab_channel=AMLSMosPolytech)
+
+Тест регулировки выдержки и включения дополнительной подсветки (кликабельно):
 [![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/youtube_exposure_test.png)](https://youtu.be/iMORim6zxsg)
