@@ -619,4 +619,4 @@ void speed_handler(void) {
 
 В дальнейшем, мы планируем сделать ещё много нового и интересного! 
 
-Follow the white rabbit!
+![Follow the white rabbit](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/follow_the_white_rabbit.png "Follow the white rabbit")
