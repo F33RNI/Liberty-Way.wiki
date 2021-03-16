@@ -15,6 +15,8 @@ https://github.com/XxOinvizioNxX/Liberty-Way
 - Андрей Кабалин: astik452@gmail.com
 - Владислав Яснецкий: vlad.yasn@gmail.com
 
+![Drone 1](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/drone_meme_1.gif "Drone 1")
+
 -----------
 
 ## Оглавление
