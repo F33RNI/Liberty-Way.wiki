@@ -29,6 +29,13 @@ https://github.com/XxOinvizioNxX/Liberty-Way
    * [3. Compass](#3-compass)
    * [4. Altitude stabilization (barometer)](#4-altitude-stabilization-barometer)
    * [5. Optical stabilization](#5-optical-stabilization)
+      * [5.1. So difficult and so important](#51-so-difficult-and-so-important)
+      * [5.2. First steps](#52-first-steps)
+      * [5.3. Inverse approach](#53-inverse-approach)
+      * [5.4. Java edition](#54-java-edition)
+      * [5.5. Liberty-Way](#55-liberty-way)
+      * [5.6. Cpmmunication with the drone](#56-communication-with-the-drone)
+      * [5.7. Camera gimbal](#57-camera-gimbal)
    * [6. Eitude AMLS Platform](#6-eitude-amls-platform)
       * [6.1. Grabbing system](#61-grabbing-system)
       * [6.2. Weather protection system](#62-weather-protection-system)
@@ -363,7 +370,63 @@ During the flight along the waypoint, the setpoint of the pressure will decrease
 -----------
 
 ## 5. Optical stabilization
-Про оптическую стабилизацию
+### 5.1. So difficult and so important
+Оптическая стабилизация - самая важная и сложная часть нашего проекта. Только благодаря этим алгоритмам в наших условиях возможно достаточно точно удерживать дрон над платформой. Текущая версия алгоритма оптической стабилизации вместе с описанием для повторения, доступна в нашем основном репозитории на GitHub. В дальнейшем, к ней добавится и стабилизация по GPS.
+
+### 5.2. First steps
+Так как мы не знали насколько реальным окажется выполнение этой далеко не простой задачи, первое что мы сделали, это определились, с помощью чего возможно точно стабилизировать дрон в пространстве.
+И тут, практически единогласно победил вариант с оптической стабилизации при помощи меток дополненной реальности. Во первых, это достаточно бюджетно, не нужны дорогостоящие системы GPS RTK, а, во вторых, дает требуемую точность.
+Одной из самых первых идей - было приделать Raspberry Pi к дрону, как это сделано на платформе Клевер, и стабилизироваться по метке на платформе.
+
+Тест прототипа первой оптической стабилизации (кликабельно):
+[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-11%20(1).png)](https://youtu.be/TrrxXOHAqbQ)
+
+Но, проведя пару тестов от этой идеи мы быстро отказались. Для начала, Raspberry Pi очень слабая для быстрого вычисления такого объема данных, во вторых, сама идея установки на каждый дрон компьютера выглядит нерациональной.
+
+Также, у нас были промежуточные прототипы, например, попытки использовать цветовые маркеры (окружности различных цветов), но эти идеи не оказались достаточно работоспособными.
+
+### 5.3. Inverse approach
+Так мы и пришли к текущему виду оптической стабилизации, когда камера с мощным компьютером расположены на платформе, а на дроне лишь ARUco 4x4 метка и модуль, управляющий им.
+
+Самые первые тесты, в этом примере даже нет оценки положения маркера (pose estimation)(кликабельно):
+[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-11%20(2).png)](https://youtu.be/A2oq6zCebVo)
+
+Далее, были внедрены алгоритмы Pose Estimation благодаря библиотеке OpenCV. Первые тесты показали что мы на верном пути!
+
+Pose Estimation Pyhton (кликабельно):
+[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-11%20(3).png)](https://www.youtube.com/watch?v=kE3UmJZ00so)
+
+Но, по прежнему, алгоритмы были далеки от идеала. Например, т.к. код писался на Python (https://github.com/XxOinvizioNxX/Liberty-X_Point), производительность была не велика, также, не было нормального контроля потоков. Поэтому, пришлось что-то менять.
+
+### 5.4. Java edition
+Взвесив все ЗА и ПРОТИВ, было решено переписать всю оптическую стабилизацию на Java. Так и появилась первая версия Liberty-Way. На этот раз было решено подойти к ООП основательно, и, после небольшой настройки получился отличный алгоритм стабилизации и посадки.
+
+Тест посадки на Liberty-Way v.beta_0.0.1 (кликабельно):
+[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-11%20(4).png)](https://youtu.be/8VAobWPFG8g)
+
+### 5.5. Liberty-Way
+Далее последовало много доработок и исправлений ошибок. В результате, Liberty-Way представляет собой кроссплатформенное приложение, управляющееся через веб сарвар, что очень удобно для настройки и отладки. Также, в последних версиях (beta_1.0.3 - beta_1.1.2) был внедрён blackbox (для записи логов), а также общение с платформой и много других необходимых алгоритмов.
+
+Полное описание, включая все настройки, запуск и т.д. вы можете найти в нашем репозитории на GitHub: https://github.com/XxOinvizioNxX/Liberty-Way
+
+Видео работы статичной стабилизации (кликабельно):
+
+**ВИДОС Static_stabilization_test.mp4**
+
+Liberty-Way может даже стабилизировать "брошенный" дрон (кликабельно):
+
+**ВИДОС Gatchi.mp4**
+
+Да, на видео есть небольшой баг с поворотом, в новом релизе он исправлен
+
+И, конечно же, работа в движении (тестировалось ещё на beta_0.0.3)(кликабельно):
+
+**ВИДОС Telemetry.mp4 из папки Stabilization_In_Move_Test/Garage_Backward**
+
+Все основные настройки удобно вынесены в отельный JSON-файлы (settings, pid), что позволяет без пересборки приложения быстро менять нужные параметры. Фактически, для запуска приложения, достаточно скачать последний релиз, распаковать архив и запустить через соответствующий вашей ОС лаунчер.
+
+### 5.6. Communication with the drone
+Liberty-Way подключается к модулю Liberty-Link, установленному на дроне, и, корректирует его положение, управляя напрямую первыми четырьмя основными каналами пульта. За один цикл (каждый фрейм с камеры) на модуль отправляются 12 байт данных корректровки:
 ![Packet](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/Data_structure.png "Data packet")
 
 Bytes description:
@@ -374,6 +437,92 @@ Bytes description:
 - **Service info** - sets the drone state (0 - Nothing to do, 1 - Stabilization, 2 - Landing (command not implemented and will be removed in the future. This is not a real landing, just to tell the drone to start decreasing altitude), 3 - Disable motors)
 - **Check byte** - XOR sum of all previous bytes that is compared via transmittion in order to verify the data
 - **Data suffix** - unique pair of ASCII symbols that is not represented in the packet in any form and that shows the end of the packet 
+
+На стороне дрона (модуля Liberty-Link), чтение данных происходит следующим образом:
+```cpp
+while (Telemetry_serial.available()) {
+	tdc_receive_buffer[tdc_receive_buffer_counter] = Telemetry_serial.read();
+	if (tdc_receive_byte_previous == 'L' && tdc_receive_buffer[tdc_receive_buffer_counter] == 'X') {
+		tdc_receive_buffer_counter = 0;
+		if (tdc_receive_start_detect >= 2) {
+			tdc_check_byte = 0;
+			for (tdc_temp_byte = 0; tdc_temp_byte <= 8; tdc_temp_byte++)
+				tdc_check_byte ^= tdc_receive_buffer[tdc_temp_byte];
+			if (tdc_check_byte == tdc_receive_buffer[9]) {
+				direct_roll_control = (uint32_t)tdc_receive_buffer[1] | (uint32_t)tdc_receive_buffer[0] << 8;
+				direct_pitch_control = (uint32_t)tdc_receive_buffer[3] | (uint32_t)tdc_receive_buffer[2] << 8;
+				direct_yaw_control = (uint32_t)tdc_receive_buffer[5] | (uint32_t)tdc_receive_buffer[4] << 8;
+				direct_throttle_control = (uint32_t)tdc_receive_buffer[7] | (uint32_t)tdc_receive_buffer[6] << 8;
+				direct_service_info = (uint32_t)tdc_receive_buffer[8];
+
+				if (direct_roll_control > 1100 && direct_roll_control < 1900 &&
+					direct_pitch_control > 1100 && direct_pitch_control < 1900 &&
+					direct_yaw_control > 1100 && direct_yaw_control < 1900 &&
+					direct_throttle_control > 1100 && direct_throttle_control < 1900 &&
+					/*flight_mode == 2 &&*/ channel_7 > 1500) {
+					tdc_timer = millis();
+					tdc_working = 1;
+				}
+				else
+					tdc_working = 0;
+			}
+			else {
+				direct_roll_control = 1500;
+				direct_pitch_control = 1500;
+				tdc_working = 0;
+			}
+		} else
+			tdc_receive_start_detect++;
+	}
+	else {
+		tdc_receive_byte_previous = tdc_receive_buffer[tdc_receive_buffer_counter];
+		tdc_receive_buffer_counter++;
+		if (tdc_receive_buffer_counter > 11)tdc_receive_buffer_counter = 0;
+	}
+}
+if (millis() - tdc_timer >= 500) {
+	tdc_working = 0;
+}
+if (tdc_working && direct_service_info == 2 && !return_to_home_step)
+	return_to_home_step = 3;
+if (!tdc_working)
+	return_to_home_step = 0;
+if (!tdc_working || direct_service_info < 1) {
+	direct_roll_control = 1500;
+	direct_pitch_control = 1500;
+	direct_yaw_control = 1500;
+	direct_throttle_control = 1500;
+}
+```
+В результате, имеются 4 переменные:
+```
+direct_roll_control
+direct_pitch_control
+direct_yaw_control
+direct_throttle_control
+```
+
+Которые напрямую прибавляются к данным, поступающим с пульта управления.
+Вероятно, в дальнейшем, будут добавлены и другие данные, как минимум, для работы с GPS. Следите за обновлениями в нашем репозитории.
+
+### 5.7. Camera gimbal
+Для эксплуатации нашей системы в реальных условиях, требуется минимизировать тряску камеры, чтобы не потерять метку на дроне. Для этого, была разработана 3Д-модель крепления подвеса от дрона к нашей платформе для стабилизации обычной веб камеры
+ 
+Крепление для камеры:
+
+ ![Camera mount](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/gimbal_camera_mount.png "Camera mount")
+ 
+Крепление провода (ферритового фильтра на проводе) камеры:
+
+ ![Filter mount](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/gimbal_filter_mount.png "Filter mount")
+ 
+Крепление защёлок "крабиков" на подложку подвеса:
+
+ ![Plane mount](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/gimbal_plane_mount.png "Plane mount")
+ 
+Примерный вид сборки всего механизма подвеса:
+
+ ![Assembly](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/gimbal_assembly.png "Assembly")
 
 -----------
 
