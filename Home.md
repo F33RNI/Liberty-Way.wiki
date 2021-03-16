@@ -71,8 +71,6 @@ How the system operates:
 - After landing is complite,platform starts maintenance work and in order to protect the drone frome external influence, program enables weather protection and closes the roof above landing area.
 - Landing accomplished!  
 
-![Drone meme 2](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/drone_meme_2.png "Drone meme 2")
-
 ### Short video about our project (clickable):
 [![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-11%20(8).png)](https://www.youtube.com/watch?v=6qjS-iq6a3k)
 
