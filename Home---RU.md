@@ -76,7 +76,7 @@ https://github.com/XxOinvizioNxX/Liberty-Way
 
 <a name="short-video-about-our-project-clickable"></a>
 ### Видео про наш проект (кликабельно):
-[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/2021-03-11%20(8).png)](https://www.youtube.com/watch?v=6qjS-iq6a3k)
+[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/ALMS%20Results.jpg)](https://www.youtube.com/watch?v=6qjS-iq6a3k)
 
 -----------
 
