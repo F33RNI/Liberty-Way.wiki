@@ -2,7 +2,7 @@
 
 ![Logo](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/logo_book.png "Logo")
 
-## The goal is to automatically land a drone on a platform in the motion
+## The goal is to automatically land a drone on a moving platform
 
 ### AMLS Article
 In this Article we will describe AMLS project. Namely, AMLS Optical stabilization, GPS holding, GPS following, Altitude holding, Grapling, Weather protection, Speed measurement and Illumination systems. In addition, we will make clear of how it works and how it was done!
@@ -618,7 +618,7 @@ Exposure adjustment and adding additional illumination tests (clickable):
 
 ## 7. Conclusion
 At the moment, there is a debugged prototype of optical stabilization, GPS holding, altitude stabilization via barometer, different platform prototypes and a great amount of 3D models eager to be constructed. 
-The project of the automatical landing of the drone onto a moving platform is not yet complete.
+The project of the automatical landing of a drone onto a moving platform is not yet complete.
 
 Follow the updates:
 - In our repository GitHub: https://github.com/XxOinvizioNxX/Liberty-Way
