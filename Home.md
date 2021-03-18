@@ -436,7 +436,7 @@ All basic settings are conveniently placed in separate JSON files (settings, pid
 
 ### 5.6. Communication with the drone
 The Liberty-Way connects to the Liberty-Link module installed on the drone and adjusts its position by directly controlling four main channels of the remote control. In one cycle (each frame from the camera), 12 bytes of correction data are sent to the module:
-![Packet](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/Data_structure.png "Data packet")
+![Packet](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/data_structure.png "Data packet")
 
 Bytes description:
 - **Roll bytes** - Roll correction values 
