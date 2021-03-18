@@ -326,7 +326,7 @@ And only after 3 months, we thought of a simple soulution: to change the values 
 Prior to this, all testing of the algorithm was carried out using the PX4 firmware toolkit and the Gazebo drone motion simulator. As a result, many formalities were overcome in terms of communicating with the simulator and increasing performance (click on the picture to see the video).
 
 The result of the GPS prediction (clickable):
-[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/GAZEBO.jpg)](https://youtu.be/Rg-Y_fl4BKQ)
+[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/youtube_gazebo.jpg)](https://youtu.be/Rg-Y_fl4BKQ)
 
 The end result reached a point when the error of the predicted postition varies from 0 to 70 centimeters.
 
