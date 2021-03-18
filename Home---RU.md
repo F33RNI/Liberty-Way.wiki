@@ -425,7 +425,7 @@ else if (actual_compass_heading >= 360) actual_compass_heading -= 360;
 Далее, были внедрены алгоритмы Pose Estimation благодаря библиотеке OpenCV. Первые тесты показали что мы на верном пути!
 
 Pose Estimation Pyhton (кликабельно):
-[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/youtube_stabilization_2.jpg)](https://www.youtube.com/watch?v=kE3UmJZ00so)
+[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/youtube_stabilization_24.jpg)](https://www.youtube.com/watch?v=kE3UmJZ00so)
 
 Но, по прежнему, алгоритмы были далеки от идеала. Например, т.к. код писался на Python (https://github.com/XxOinvizioNxX/Liberty-X_Point), производительность была не велика, также, не было нормального контроля потоков. Поэтому, пришлось что-то менять.
       
