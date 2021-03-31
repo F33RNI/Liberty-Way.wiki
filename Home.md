@@ -78,10 +78,6 @@ How the system operates:
 - When the landing is completed, the platform starts maintenance work and in order to protect the drone frome external influences, the program enables weather protection and closes the roof above landing area.
 - Landing accomplished!  
 
-### Short video about our project (clickable)
-
-[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/youtube_amls_results.jpg)](https://www.youtube.com/watch?v=6qjS-iq6a3k)
-
 ## 1. GPS hold and Flight to waypoints functions
 
 As stated earlier, the drone is equipped with "universal" module Liberty-Link, which is receiving commands from the platform and adjusting the drone's position by interfering into the remote control signal (More in the following paragraphs).
