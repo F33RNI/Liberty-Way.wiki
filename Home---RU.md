@@ -80,12 +80,6 @@ https://github.com/XxOinvizioNxX/Liberty-Way
 - После поимки дрона, происходит его обслуживание, разгрузка посылки и закрытие крыши над платформой (для защиты от неблагоприятных погодных условий)
 - На этом посадка завершена!
 
-<a name="short-video-about-our-project-clickable"></a>
-
-### Видео про наш проект (кликабельно)
-
-[![Watch the video](https://github.com/XxOinvizioNxX/Liberty-Way/blob/main/git_images/youtube_amls_results.jpg)](https://www.youtube.com/watch?v=6qjS-iq6a3k)
-
 -----------
 
 <a name="1-gps-hold-and-flight-to-waypoints-functions"></a>
